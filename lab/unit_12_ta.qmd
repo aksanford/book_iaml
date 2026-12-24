@@ -4,7 +4,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -66,7 +66,7 @@ source("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.R?raw=true")
 source("https://github.com/jjcurtin/lab_support/blob/main/fun_plots.R?raw=true")
 
 theme_set(theme_classic())
-options(tibble.width = Inf, dplyr.print_max = Inf)
+options(tibble.width = Inf, tibble.print_max = Inf)
 
 path_data <- "data"
 
@@ -153,7 +153,9 @@ data_train |>
 tokens <- data_train |>
   unnest_tokens(word, text, drop = FALSE)
 
-# word: the name of the new output column that will hold the tokens           # text: the input column containing the raw text to tokenize                  # drop = FALSE: keep the original text column in the output
+# word: the name of the new output column that will hold the tokens
+# text: the input column containing the raw text to tokenize
+# drop = FALSE: keep the original text column in the output
 
 length(tokens$word) # total tokens
 length(unique(tokens$word)) # unique tokens
@@ -415,7 +417,7 @@ final_model <- logistic_reg(penalty = best$penalty, mixture = best$mixture) |>
 final_model$fit |>
   vip::vi(method = "model") |>
   group_by(Sign) |>
-  top_n(20, wt = abs(Importance)) |>
+  slice_max(abs(Importance), n = 20) |>
   ungroup() |>
   mutate(
     Importance = abs(Importance),
