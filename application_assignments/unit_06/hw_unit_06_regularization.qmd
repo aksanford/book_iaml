@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---   
@@ -32,7 +32,7 @@ In this assignment, you will practice tuning regularization hyperparameters ($\a
  - Setting up **parallel processing** will dramatically reduce your run times
  - You may consider the use of **caching** if you are comfortable with that process
  - **Restart** your R session prior to working on this assignment and **run code chunks sequentially** to minimize the chance of running into errors when you go to render your file
- - **Make sure to answer ALL short response questions!***
+ - **Make sure to answer ALL short response questions!**
 
 Let's get started!
 
@@ -103,7 +103,7 @@ data_test <-
 
 ### Make splits for hyperparameter tuning
 
-For parts 2 and 3, you'll need splits within `data_trn` to select among among model configurations using held out data. Create 100 bootstrap splits stratified on `sale_price`. **You do not need to set a new seed.**
+For parts 2 and 3, you'll need splits within `data_trn` to select among model configurations using held out data. Create 100 bootstrap splits stratified on `sale_price`. **You do not need to set a new seed.**
 ```{r}
 splits_boot <- 
 ```
@@ -279,9 +279,9 @@ grid_glmnet <- expand_grid(penalty = exp(seq(-10, 11, length.out = 250)),
                            mixture = seq(0, 1, length.out = 11))
 ```
 
-### Tune an elasticnet regression
+### Tune an Elastic Net regression
 
-Use `linear_reg()`, `set_engine("glmnet")`, and `tune_grid()` to fit your LASSO models.
+Use `linear_reg()`, `set_engine("glmnet")`, and `tune_grid()` to fit your Elastic Net models.
 ```{r}
 plan(multisession, workers = parallel::detectCores(logical = FALSE))
 
@@ -349,6 +349,6 @@ Add to `track_rmse`.
 
 ## Save & render
 
-Save this .qmd file with your last name at the end (e.g., hw_unit_06_regularization_janssen). Make sure you changed "Your name here" at the top of the file to be your own name. Render the file to .html, and upload the rendered file to Canvas. 
+Save this .qmd file with your last name at the end (e.g., hw_unit_06_regularization_janssen.qmd). Make sure you changed "Your name here" at the top of the file to be your own name. Render the file to .html, and upload the rendered file to Canvas. 
 
 **Way to go!!**
