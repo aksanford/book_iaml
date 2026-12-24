@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---
@@ -55,26 +55,26 @@ theme_set(theme_half_open()) # maybe you prefer this to classic theme?
 
 In the chunk below, set path_data to the location of your cleaned data files.  
 ```{r}
-path_data <- "application_assignments/unit_02"
+path_data <- "homework/unit_02"
 ```
 
 ## Read and set up data
 
 ### Read data
 
-Load the cleaned training dataset and do skim/glimpse it to get oriented.
+Load the cleaned training dataset and skim/glimpse it to get oriented.
 ```{r}
 
 ```
 
 ### Set up variable classes 
 
-As before, set up all categorical variables as factors (and confirm order if needed) and set up interval/ration variables as numeric.
+As before, set up all categorical variables as factors (and confirm order if needed) and set up interval/ratio variables as numeric.
 ```{r}
 
 ```
 
-## 4 Univariate Distributions
+## Univariate Distributions
 
 ### Numeric variables
 
@@ -125,7 +125,7 @@ Convert any ordinal predictors to numeric, `select()` down to numeric variables,
 
 ### Categorical variables
 
-Now choose the best plot(s) to visualize the relationship between your categorical predictors and `sale_price()`. What relationships stand out to you? 
+Now choose the best plot(s) to visualize the relationship between your categorical predictors and `sale_price`. What relationships stand out to you? 
 ```{r}
 
 ```
@@ -135,7 +135,7 @@ Now choose the best plot(s) to visualize the relationship between your categoric
 
 ### Guided categorical exploration
 
-`ms_sub_class` is a mysterious variable -- take a closer look at it's relationship with `sale_price`. Be sure that you are examining both the variable distribution as well as the relationship with `sale_price`. You may also find it helpful to consult the data dictionary to see what types of homes the numeric codes represent. 
+`ms_sub_class` is a mysterious variable -- take a closer look at its relationship with `sale_price`. Be sure that you are examining both the variable distribution as well as the relationship with `sale_price`. You may also find it helpful to consult the data dictionary to see what types of homes the numeric codes represent. 
 
 Do some types of homes generally sell for more than others? Is there anything surprising to you? (You may find it useful to order your `ms_sub_class` factor based on the values of `sale_price`)
 ```{r}
@@ -156,7 +156,7 @@ Use this space to examine how the relationship between `ms_sub_class` and `sale_
 
 ## Save, render, pause
 ### Save
-Save this `.qmd` file with your last name at the end (e.g. `hw_unit_2_modeling_jannsen.Rmd`).
+Save this `.qmd` file with your last name at the end (e.g. `hw_unit_02_modeling_janssen.qmd`).
 
 ### Render 
 Render the file to html and upload your html file to Canvas. 

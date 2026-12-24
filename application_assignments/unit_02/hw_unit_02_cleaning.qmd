@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---
@@ -17,25 +17,25 @@ Welcome to your first homework assignment! Please enter your first and last name
 
 Everything you need to complete this assignment can be downloaded from the course website. This includes:
 
-- **Two markdown files (hw_unit_2_cleaning.qmd and hw_unit_2_modeling.qmd):** To complete this homework (and the other homeworks) type all responses directly into these Quarto markdown files. To learn more about Quarto and working in markdown files, see the Quarto chapter of R for Data Science 2E and [help on markdown]9https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto website
+- **Two markdown files (hw_unit_02_cleaning.qmd and hw_unit_02_modeling.qmd):** To complete this homework (and the other homeworks) type all responses directly into these Quarto markdown files. To learn more about Quarto and working in markdown files, see the Quarto chapter of R for Data Science 2E and [help on markdown](https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto website
 
 - **ames_raw_class.csv**:  The `.csv` file containing the data set to be used in this assignment.
 
 - **ames_data_dictionary.pdf:** The data dictionary describing variables contained in the data set.
 
-## Some Notes on Formating in Markdown
+## Some Notes on Formatting in Markdown
 
 In markdown, when  you are talking about variables, R functions, etc., you can display that code distinctly (with a grey background) when the script is rendered by surrounding the text with `.  We will use this on the website and in our homework scripts.
 
 Note that other mathematical elements in markdown are by convention surrounded by `$` when specifying them inline. This renders the enclosed element in a distinct typeset when rendered. You'll learn more about this notation later, but it is especially useful when composing mathematical elements (like equations) in your notebooks. 
 
-For example: 2^2 + 4 = 8$
+For example: $2^2 + 4 = 8$
 
 -----
 
 ## Some Notes on Projects and File Management
 
-As we describe in the book, you should always use RStudio projects for file and path management.  We recommend making a folder called iaml on your computer and setting the project root to that folder.  Inside that folder, create a sub-folder called homework and within it, sub-folders for each unit (e.g., `unit_02`).  You can save all files (data, scripts, etc) in that associated unit folders.  You will then be able to access data files and save output using only relative paths using the `here::here()` function as shown in the book.  
+As we describe in the book, you should always use RStudio projects for file and path management.  We recommend making a folder called iaml on your computer and setting the project root to that folder.  Inside that folder, create a sub-folder called homework and within it, sub-folders for each unit (e.g., `unit_02`).  You can save all files (data, scripts, etc) in the associated unit folder.  You will then be able to access data files and save output using only relative paths using the `here::here()` function as shown in the book.  
 
 ## Packages, Source, Etc
 
@@ -55,7 +55,7 @@ This code chunk will set up conflict policies to reduce errors associated with f
 options(conflicts.policy = "depends.ok")
 ```
 
-If we wanted to load more packages, we would load them in *after* specifying our conflicts policy below. Note that we didn't load the `janitor` package below. You use its `clean_names()` function later but you can use that without loading the package by pre-pending the namespace when calling it (i.e., `janitor::clean_names()`). We load in the `kableExtra` package below, but you might not use it!
+If we wanted to load more packages, we would load them in *after* specifying our conflicts policy above. Note that we didn't load the `janitor` package below. You use its `clean_names()` function later but you can use that without loading the package by pre-pending the namespace when calling it (i.e., `janitor::clean_names()`). We load in the `kableExtra` package below, but you might not use it!
 ```{r}
 #| message: false
 #| warning: false
@@ -63,7 +63,7 @@ If we wanted to load more packages, we would load them in *after* specifying our
 library(kableExtra, exclude = "group_rows")
 ```
 
-You may also use the EDA and plotting functions that John shares on his `lab_support` repo.  You can source the scripts that contain those functions directly from Github with the code below (note that you may need to install the `devtools` package if you haven't done this previously).
+You may also use the EDA and plotting functions that John shares on his `lab_support` repo.  You can source the scripts that contain those functions directly from Github with the code below.
 ```{r}
 #| message: false
 #| warning: false
@@ -83,7 +83,7 @@ theme_set(theme_classic()) # maybe you prefer this to classic theme?
 ### Read Data
 In the chunk below, set the variable `path_data` to the location of your data files. Make sure you have your iaml project open in RStudio.  When you call `here::here()` it will set your root path to be inside of the iaml folder.   Assuming you have a subfolder called homework and a folder within that folder called `unit_02`, `path_data` will work as set.  If you have some other organization, you will need to modify `path_data` to reflect that folder structure.
 ```{r}
-path_data <- "application_assignments/unit_02"
+path_data <- "homework/unit_02"
 ```
 
 This assignment will use the Ames Housing Prices Dataset (also seen in Unit 2 of the course text).
@@ -122,7 +122,7 @@ Confirm that all variables are read in as the expected class. Remember that we c
 **Variable class notes:**
 *Enter your notes here*
 
-Type your text observation between the two single asterisks (`*`) above. Asterisks are a way to format text in markdown files that is displayed once the completed file is "rendered" to a html format. Surrounding text with **two asterisks per side** creates **bold** text, while surrounding text with *one asterisk per side* creates *italicized* text. Italicizing makes your text responses a little easier for us to find while grading homework, and we are grateful to you for using it.
+Type your text observation between the two single asterisks (`*`) above. Asterisks are a way to format text in markdown files that is displayed once the completed file is "rendered" to an html format. Surrounding text with **two asterisks per side** creates **bold** text, while surrounding text with *one asterisk per side* creates *italicized* text. Italicizing makes your text responses a little easier for us to find while grading homework, and we are grateful to you for using it.
 
 ### Missing data
 Use an appropriate technique to review missing data at this stage. Clearly document missing data ("missingness") across each variable in the dataset. For variables with high missingness, write code that allows you to visually inspect all observations of missing data (for each such variable). Using information from related variables and the data dictionary to guide you, speculate (in prose) why data may be missing. Clean variables with high missingness using `mutate()`, `replace_na()`, and `fct_relevel()` if you believe any of the NAs are not really missing but instead problems with how the data were coded (e.g., see the example of this in the book.)
@@ -147,7 +147,7 @@ Explore `min` and `max` values for numeric variables, recording notes on any obs
 
 ### Categorical variables
 
-Use `print()` and `levels()` print the levels of each categorical variable. You might consider using `walk()` to do all the categorical variables at once!  You can use `tidy_responses()` (a function from John) to convert all responses to snake_case. Check to make sure all levels converted properly. If needed, correct any response levels with conversion errors using `mutate()` and `fct_recode()`. Document your observations for categorical levels.
+Use `print()` and `levels()` to print the levels of each categorical variable. You might consider using `walk()` to do all the categorical variables at once!  You can use `tidy_responses()` (a function from John) to convert all responses to snake_case. Check to make sure all levels converted properly. If needed, correct any response levels with conversion errors using `mutate()` and `fct_recode()`. Document your observations for categorical levels.
 
 ```{r}
 
@@ -178,7 +178,7 @@ Save out your cleaned train and validation sets as csv files and name them `hw_u
 ## Save and render 
 
 ### Save
-Save this `.qmd` file with your last name at the end (e.g. `hw_unit_2_janssen.qmd`)
+Save this `.qmd` file with your last name at the end (e.g. `hw_unit_02_cleaning_janssen.qmd`)
 
 ### Render 
-Click the "render" button at the top of your screen to render the file to html. Upload this html file to Canvas to submit the first part of the assignment. Take care not to rest on your laurels: you have a 2nd part to do (but we are proud of your for getting this far!).
+Click the "render" button at the top of your screen to render the file to html. Upload this html file to Canvas to submit the first part of the assignment. Take care not to rest on your laurels: you have a 2nd part to do (but we are proud of you for getting this far!).
