@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 editor: 
@@ -16,7 +16,7 @@ editor:
 
 ## General Instructions
 
-Welcome to the LM portion of your Unit_3 homework! Please enter your
+Welcome to the LM portion of your Unit 3 homework! Please enter your
 first and last name at the top of this document where it says "Your name
 here".
 
@@ -24,7 +24,7 @@ This homework aligns with **Unit 3 Exploratory Introduction to
 Regression Models** in the course web book, where you can download all
 materials required for this assignment:
 
-**Two Markdown files (`hw_unit_3_lm.qmd` and `hw_unit_3_knn.qmd`):** We
+**Two Markdown files (`hw_unit_03_lm.qmd` and `hw_unit_03_knn.qmd`):** We
 will have separate files for fitting lm and knn models for this
 homework. The order you complete these in does not matter; both contain
 all instructions needed for the assignment.
@@ -74,7 +74,7 @@ determine the best fitting model in the class.
 
 **The winner gets a *FREE LUNCH* with John! Good luck!** (＾▽＾)
 
-Lets get started!
+Let's get started!
 
 ## Set up
 
@@ -108,7 +108,7 @@ devtools::source_url("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.
 #| include: false
 
 theme_set(theme_classic())
-options(tibble.width = Inf, dplyr.print_max=Inf)
+options(tibble.width = Inf, tibble.print_max = Inf)
 ```
 
 ### Paths
@@ -131,7 +131,7 @@ data_val <-
 data_test <- 
 ```
 
-set appropriate variable classes (remember nominal and ordinal variables
+Set appropriate variable classes (remember nominal and ordinal variables
 should be factors!)
 
 ```{r}
@@ -357,7 +357,7 @@ Add this value to your validation error tracking tibble.
 Visualize the relationship between raw and predicted sale price in your
 validation set using the plot_truth function.
 
-```{r3}
+```{r}
 ```
 
 ## Additional configurations
@@ -381,7 +381,7 @@ stakes, people.)
 
 ### Assign best model
 
-If your **best** model is a `lm` from this script, edit the following
+If your **best** model is an `lm` from this script, edit the following
 objects in the code chunk below:
 
 -   Assign the model object from your best model to `best_model`
@@ -404,7 +404,7 @@ last_name <- ""
 Run this code chunk to save out your best model's predictions of raw
 `sale_price` in the held-out test set. Look over your predictions to
 confirm your model generated valid predictions for each test
-observation. (If you left `best_model` as NA above, no file will be
+observation. (If you left `best_model` as NULL above, no file will be
 saved out).
 
 ADVANCED NOTE: You *could* improve this code below to train an even
@@ -414,7 +414,7 @@ worry. This will work well enough (but maybe not for a free lunch!!).
 ADVANCED NOTE 2: If your model used a transformation of `sale_price` you
 will also need to update this code.
 
-```{pred-test}
+```{r pred-test}
 if (!is.null(best_model)){
   
  # Make test set features with the best recipe
@@ -436,16 +436,16 @@ if (!is.null(best_model)){
 }
 ```
 
-## Save, knit, upload, and remember
+## Save, render, upload, and remember
 
 ### Save
 
 Save this `.qmd` file with your last name at the end (e.g.
-`hw_unit_3_lm_santana.qmd`)
+`hw_unit_03_lm_santana.qmd`)
 
-### Knit
+### Render
 
-Knit the file to html and upload your knit html file to Canvas.
+Render the file to html and upload your rendered html file to Canvas.
 
 ### Upload
 
@@ -455,8 +455,8 @@ set. **The winner gets free lunch!!!!**
 
 ### Remember...there's more
 
-Don't forget to complete the `knn` portion of this assignment,
-`hw_unit_3_knn.qmd` as well.
+Don't forget to complete the `knn` portion of this assignment
+(`hw_unit_03_knn.qmd`) as well.
 
 **\~ \~ \~ You are a machine learning superstar - and we are proud of
 you \~ \~ \~**
