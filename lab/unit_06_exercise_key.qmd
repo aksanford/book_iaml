@@ -14,6 +14,7 @@ You should think of this as a diagnostic exercise -- notice the points where you
 For this exercise, you will be loading in the `attrition` dataset. We will be predicting `attrition` (whether or not someone left their job at a company) from a few simple variables.
 
 Here's a basic data dictionary to guide you:
+
 | Variable         | Type     | Description |
 |------------------|----------|-------------|
 | Attrition        | Factor   | Whether the employee left the company ("Yes" or "No") |
@@ -105,7 +106,7 @@ splits_boot_trn <- data_trn |>
 Set up a hyperparameter grid that sequences from 1 to 101 in increments of 2.
 
 ::: {.callout-tip title="How do I pick my hyperparameter grid values (both the range and steps)?"}
-Picking a wider steps might cause you to miss the optimal value of your hyperparameter -- but picking steps that are too narrow can be computationally inefficient! It's a good idea to start with a broader range (as we've done below), but if you pick bigger steps, it's possible that you could accidentally miss the optimal *k* value.
+Picking wider steps might cause you to miss the optimal value of your hyperparameter -- but picking steps that are too narrow can be computationally inefficient! It's a good idea to start with a broader range (as we've done below), but if you pick bigger steps, it's possible that you could accidentally miss the optimal *k* value.
 
 For example, imagine looking at a hyperparameter plot of values *k* 1, 50, 100, 150. Let's say your optimal value is 75 -- your plot might falsely give you the impression that 50 or 100 could be just as good.
 

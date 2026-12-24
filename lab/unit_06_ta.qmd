@@ -76,22 +76,25 @@ you rerun a chunk of code that is within the caching function, all R
 does is load that object into your environment. This saves you time
 because it skips all of the calculations!
 
-Some best practices to keep in mind: - Caching can save you time, but
-make sure you know when your code is and isn't rerunning. There are
-certainly times you want your cache to update (for example, you altered
-something in your recipe)! This is probably the biggest pitfall of
-caching -- you might accidentally forget to change your rerun settings
-and be loading in an old object as opposed to carrying out a new,
-updated computation! - Caching doesn't save you time on the first go
-around! The first time you run something within a cache function, it
-will still need to carry out the plain ol' computation. - You can store
-a cached file for as long as you need it. For assignments in this class,
-you probably don't need to keep cached files beyond when you turn in
-your assignment to us. If you are working with very highly dimensional
-data, odds are your lab or employer will have a server with a lot of
-storage space for you to keep things like that (keep in mind an object
-like model fits will likely almost always be smaller than the size of
-your raw data in any case).
+Some best practices to keep in mind:
+
+-   Caching can save you time, but make sure you know when your code is
+    and isn't rerunning. There are certainly times you want your cache
+    to update (for example, you altered something in your recipe)! This
+    is probably the biggest pitfall of caching -- you might accidentally
+    forget to change your rerun settings and be loading in an old object
+    as opposed to carrying out a new, updated computation!
+-   Caching doesn't save you time on the first go around! The first time
+    you run something within a cache function, it will still need to
+    carry out the plain ol' computation.
+-   You can store a cached file for as long as you need it. For
+    assignments in this class, you probably don't need to keep cached
+    files beyond when you turn in your assignment to us. If you are
+    working with very highly dimensional data, odds are your lab or
+    employer will have a server with a lot of storage space for you to
+    keep things like that (keep in mind an object like model fits will
+    likely almost always be smaller than the size of your raw data in
+    any case).
 
 We will also include another example of caching in this lab so you can
 get more exposure to using it!
@@ -116,7 +119,7 @@ a company) from a few simple variables.
 Here's a basic data dictionary to guide you:
 
 | Variable | Type | Description |
-|------------------|-----------------------|
+|------------------|----------|-----------------------|
 | Attrition | Factor | Whether the employee left the company ("Yes" or "No") |
 | OverTime  | Factor | Whether the employee works overtime ("Yes" or "No")   |
 | MonthlyIncome | Numeric | Employee’s monthly salary in US dollars |
@@ -206,7 +209,7 @@ Set up a hyperparameter grid that sequences from 1 to 101 in increments
 of 2.
 
 ::: {.callout-tip title="How do I pick my hyperparameter grid values (both the range and steps)?"}
-Picking a wider steps might cause you to miss the optimal value of your
+Picking wider steps might cause you to miss the optimal value of your
 hyperparameter -- but picking steps that are too narrow can be
 computationally inefficient! It's a good idea to start with a broader
 range (as we've done below), but if you pick bigger steps, it's possible
@@ -354,26 +357,27 @@ We are going to be reviewing some basic code for this using the very
 exciting... concrete compressive strength dataset!
 
 From the README file:
+
 > Concrete is the most important material in
-civil engineering. The concrete compressive strength is a highly
-nonlinear function of age and ingredients. These ingredients include
-cement, blast furnace slag, fly ash, water, superplasticizer, coarse
-aggregate, and fine aggregate.
+> civil engineering. The concrete compressive strength is a highly
+> nonlinear function of age and ingredients. These ingredients include
+> cement, blast furnace slag, fly ash, water, superplasticizer, coarse
+> aggregate, and fine aggregate.
 
 ...wow! How exciting! We have also added some noise into this dataset to
 demonstrate regularization.
 
 A quick hyperparameter primer:
- - $\alpha$: called *mixture* in
-`tidymodels`; represents the mix we want between LASSO and Ridge in
-Elastic Net/GLMNet (these are held at constant values for LASSO and
-Ridge, as you can note in the table below)
- - $\lambda$: called *penalty*
-in `tidymodels`; represents the strength of our regularization; the
-combination of $\alpha$ = 1 with a penalty is what allows less important
-features to be dropped (set to 0) in LASSO, whereas the $\alpha$ = 0 in
-Ridge with a penalty makes less important features instead very small
-(close to 0)
+
+-   $\alpha$: called *mixture* in `tidymodels`; represents the mix we
+    want between LASSO and Ridge in Elastic Net/GLMNet (these are held
+    at constant values for LASSO and Ridge, as you can note in the table
+    below)
+-   $\lambda$: called *penalty* in `tidymodels`; represents the strength
+    of our regularization; the combination of $\alpha$ = 1 with a
+    penalty is what allows less important features to be dropped (set to
+    0) in LASSO, whereas the $\alpha$ = 0 in Ridge with a penalty makes
+    less important features instead very small (close to 0)
 
 **What hyperparameters do I tune for each model?!**
 
@@ -409,7 +413,7 @@ Person 1: 150/153 split
 Person 2: 151/152 split
 :::
 
-First, we'll set our seed generate some initial splits.
+First, we'll set our seed and generate some initial splits.
 
 ```{r}
 set.seed(20220813)
@@ -441,7 +445,7 @@ splits_boot_2$splits[[1]]
 
 **Assess:** Amount in our test set
 
-**Total:** The total number of rows from which we sampled from (look at
+**Total:** The total number of rows from which we sampled (look at
 the number of rows in `data_trn_2`)
 
 Bootstrap samples with replacement. The 770 rows we end up in analysis
@@ -479,14 +483,14 @@ track_rmse <- tibble(model = character(),
 ::: {.callout-tip title="A note on `set_engine()`!"}
 Remember that `set_engine()` is like picking the library you want to
 load your function from. Typically, you'll probably be choosing your
-model type and then work backwards from there (oftentimes picking a
+model type and then working backwards from there (oftentimes picking a
 popular engine with good documentation/support to make your life easier,
 or perhaps you have specific hyperparameters you'd like to tune like
 creating a LDA/QDA blend using `klaR`).
 :::
 
 For OLS, we don't need to carry out any feature engineering (we'll put
-in `data_trn_2` in for our data argument instead of our baked features).
+`data_trn_2` in for our data argument instead of our baked features).
 There's also no tuning needed here (OLS has no hyperparameters).
 
 ```{r}
@@ -495,8 +499,8 @@ fit_lin <- linear_reg() |>
   fit(concrete_compressive_strength ~ ., data = data_trn_2)
 ```
 
-Note that we get an error here because we have some perfectly correlated
-columns! We have 13 predictor variables, but two are exact duplicates.
+Note that we get a warning when we predict below because we have some
+perfectly correlated columns! We have 13 predictor variables, but two are exact duplicates.
 OLS cannot handle these duplicates so one is dropped, leaving us with 11
 final features.
 
@@ -545,7 +549,7 @@ instance, when you want to select among model configurations and then
 evaluate the best model (making it a popular, albeit complicated,
 real-world tool).
 
-If you're curious, you can try out LOOCV by replacing `loo_cv()` in the
+If you're curious, you can try out LOOCV by swapping in `loo_cv()` in the
 code in [this](https://jjcurtin.github.io/book_iaml/l05_resampling.html#k-fold-cross-validation)
 example.
 
@@ -553,7 +557,7 @@ example.
 instances together (for example, all of a given subject's data). Why is
 this important? Because a subject's data will predict better into
 itself! You will not get an accurate estimate of how your models are
-doing if you are grouping them altogether. Of course, you could have a
+doing if you are grouping them all together. Of course, you could have a
 different grouping variable other than subject ID -- as long as it is
 the source of non-independence in your data. Think of this as similar to
 accounting for non-independence of data in linear mixed effects models
@@ -666,9 +670,11 @@ Last unit, we covered two ways of selecting the best models from which
 to pull hyperparameters -- `select_best()` and
 `select_by_one_std_err()`.
 
-As a refresher: - `select_best()`: picks the model with the lowest
-RMSE - `select_by_one_std_error()`: picks the simplest model that is
-within one SE of the model with the lowest RMSE
+As a refresher:
+
+-   `select_best()`: picks the model with the lowest RMSE
+-   `select_by_one_std_err()`: picks the simplest model that is within
+    one SE of the model with the lowest RMSE
 
 *But what if they return two different values?*
 
@@ -676,7 +682,7 @@ In fact, it's likely that they may return slightly different values
 because these functions will pull different models. In the real world,
 you'd pick between these based on what the goals are of your model.
 Maybe you want the simplest model for implementation
-(`select_by_one_std_error()` might be your best bet) or maybe you are
+(`select_by_one_std_err()` might be your best bet) or maybe you are
 only interested in pure prediction (`select_best()`). In assignments and
 on exams, we'll typically be using `select_best()` unless otherwise
 explicitly stated.
