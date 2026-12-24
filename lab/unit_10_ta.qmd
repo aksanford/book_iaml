@@ -4,7 +4,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -559,7 +559,7 @@ tibble(
   coord_equal()
 ```
 
-**How does our final RMSE compare to the naive baseline from the beginning of lab? Points along the red dashed line are perfect predictions, any thing you notice about where the model tends to over- or under-predict?**
+**How does our final RMSE compare to the naive baseline from the beginning of lab? Points along the red dashed line are perfect predictions, anything you notice about where the model tends to over- or under-predict?**
 
 ## Wrap-up!
 
