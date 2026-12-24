@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---
@@ -15,11 +15,11 @@ editor_options:
 
 To begin, download the following from the course web book (Unit 8):
 
-* `hw_unit_8_performance.qmd` (notebook for this assignment)
+* `hw_unit_08_performance.qmd` (notebook for this assignment)
 
 * `breast_cancer.csv` (data for this assignment)
 
-The data for this week's assignment has information about breast cancer diagnoses. It contains characteristics of different breast cancer tumors and classifies the tumor as benign or malignant. Your goal is to choose among two candidate statistical algorithms (general GLM vs a tuned KNN model) to identify and evaluate the best performing model for diagnosis. 
+The data for this week's assignment has information about breast cancer diagnoses. It contains characteristics of different breast cancer tumors and classifies the tumor as benign or malignant. Your goal is to choose between two candidate statistical algorithms (general GLM vs a tuned KNN model) to identify and evaluate the best performing model for diagnosis.
 
 You can imagine that the consequences of missing cancerous tumors are not equal to the consequences of misdiagnosing benign tumors. In this assignment, we will explore how the performance metric and balance of diagnoses affect our evaluation of best performing model in this data.
 
@@ -178,7 +178,7 @@ Print the best value for the `neighbors` hyperparameter across resamples based o
 
 ```
 
-Print the average ROC AUC of your best KNN regression model
+Print the average ROC AUC of your best KNN model
 
 ```{r}
 
@@ -239,11 +239,11 @@ Report the ROC AUC, accuracy, sensitivity, specificity, PPV, and NPV of your bes
 
 ## Part 2: Addressing class imbalance
 
-Since only 15% of our cases our malignant, let's see if we can achieve higher sensitivity by up-sampling our data with SMOTE. We will again select between a standard GLM vs tuned KNN using bootstrapped CV and evaluate our best model in test.
+Since only 15% of our cases are malignant, let's see if we can achieve higher sensitivity by up-sampling our data with SMOTE. We will again select between a standard GLM vs tuned KNN using bootstrapped CV and evaluate our best model in test.
 
 ### Build recipes
 
-Update your previous recipes to up-sample the minority class (malignant) in diagnosis using `step_smote().` Remember to make 2 recipes (one for GLM, one for KNN).
+Update your previous recipes to up-sample the minority class (malignant) in diagnosis using `step_smote()`. Remember to make 2 recipes (one for GLM, one for KNN).
 
 ```{r}
 
@@ -299,7 +299,7 @@ Print the best value for the `neighbors` hyperparameter across resamples based o
 ```
 
 
-Print the average ROC AUC of your best KNN regression model
+Print the average ROC AUC of your best KNN model
 
 ```{r}
 
@@ -325,7 +325,7 @@ Fit your best performing up-sampled model on the full training sample.
 
 ### Evaluate the best model
 
-Make a figure to plot the ROC of your best ups-ampled model in the test set.
+Make a figure to plot the ROC of your best up-sampled model in the test set.
 
 ```{r}
 
@@ -360,9 +360,9 @@ Report the ROC AUC, accuracy, sensitivity, specificity, PPV, and NPV of your bes
 
 ## Part 3: New Classification Threshold
 
-Now you want to check if there may be an additional benefit for your model's performance if you adjust the classification threshold from its default 50% to a threshold of 40%
+Now you want to check if there may be an additional benefit for your model's performance if you adjust the classification threshold from its default 50% to a threshold of 40%.
 
-### 1) Adjust  classification threshold to 40%
+### 1) Adjust classification threshold to 40%
 
 Make a tibble containing the following variables -
 
