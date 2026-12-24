@@ -6,7 +6,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -81,9 +81,10 @@ data_all <- iris
 
 data_all |> glimpse() 
 
-#
+data_all <- data_all |>
+  janitor::clean_names()
 
-#
+data_all |> glimpse()
 ```
 
 ### Introduce Some Messiness
@@ -136,7 +137,7 @@ splits <- data_all |>
 
 ### Write Splits to CSV
 
-We write each split to a CSV file. Notice that `path_data` already includes the full `"unit3/data"` subpath, so we only need to specify the filename.
+We write each split to a CSV file. Notice that we already set `path_data` to our `"data"` folder, so we only need to specify the filename.
 
 ```{r}
 splits |>
