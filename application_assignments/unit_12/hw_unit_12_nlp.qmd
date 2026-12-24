@@ -44,15 +44,12 @@ Load packages, paths, and function scripts you may need, including parallel proc
 Since we do not have that much data, we will be splitting into a validation set for considering model configurations. However, you should still only look at the training portion of this split during EDA.
 
 ### Read in `alcohol_tweets.csv`
+Make sure to read in `id` as a character variable (e.g., set `col_types = cols(id = col_character())` in `read_csv()`). Most of these ids are 18 digits long, which is more digits than R can store exactly in a numeric variable. If you read them in as numbers, R can silently change the last few digits! (Some ids were already saved in scientific notation in the CSV itself, e.g., `4.6261785855265997e+017`. Reading `id` as character keeps those as they are, but it can't recover their original digits.)
 ```{r}
 data <- 
 ```
 
-For this assignment it is helpful to see (and potentially copy) the `id` values from tweets, which we can't do easily if the number is in scientific notation. To change this in R, set the relevant option called `scipen`. You can do this by running the code below, which says that any integer with 20 decimal places or fewer, will be in raw integer form, not scientific notation. This can be useful with ID-type variables like we use here.
-
-```{r}
-options(scipen = 20)
-```
+For this assignment it is helpful to see (and potentially copy) the `id` values from tweets. Because `id` is a character variable, R will print each id exactly as it appears in the CSV.
 
 ### GloVe embeddings
 The file containing the GloVe embeddings is very large, so we will use `data.table::fread()`.
@@ -92,7 +89,7 @@ At a minimum, complete the following steps:
 
 * Clean the tweets. Visual inspection of text data is really important. Are there any special characters or parsing errors that need to be handled in the text? For example, how will you handle NA tweets that were originally just images? This text is likely to have other characters that you want to consider for modeling the outcome. Take steps to process the text in a way that serves your modeling objective.
 
-* Classing variables. Check if `id` and `user_drinking` variables are the correct class. What is the distribution of the outcome?
+* Classing variables. Check if `id` (character) and `user_drinking` variables are the correct class. What is the distribution of the outcome?
 
 * Tokenization. Tokenize your text into both unigrams and bigrams. The help page for `unnest_tokens()` can help you understand your options for tokenization in tidytext.
 
