@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 editor: 
@@ -126,9 +126,9 @@ are no longer stepping through the code line by line.
 
 #### Some bad news!
 
-Although we will several of the topics above as we go through this
+Although we will cover several of the topics above as we go through this
 course, there is not a magical formula that will get you to the "best
-recipe" each and every time. Your best recipe will be unique in for
+recipe" each and every time. Your best recipe will be unique for
 every data set that you work with because the underlying DGP will be
 unique!
 
@@ -150,7 +150,7 @@ stages -- this is very beneficial for learning the ins and outs!
 ### Set-up
 
 We'll quickly review our set up. It's important to know that there is
-not a pre-determined set of packages you will need for any giving
+not a pre-determined set of packages you will need for any given
 modeling problem you are tackling (AKA we cannot give you the magic
 combination of packages that you will always, without fail, use). In
 this course, you should **always** load `tidyverse` and `tidymodels`.
@@ -355,7 +355,7 @@ data_raw |>
 
 In the real world, we want a training, validation, and test set (as you
 saw demo'd in last week's lab). Today, we're going to just practice
-selecting using the best model using a training and validation set, and
+selecting the best model using a training and validation set, and
 not rigorously evaluating it, so we will use the `initial_split()`
 function. **Pop quiz! Who can explain the arguments we've already put in
 for `initial_split()`? What do they represent?**
@@ -456,7 +456,7 @@ First, let's talk about `recipe()`. First, let's pull up the help menu
 for this function. Like the name suggests, our recipe is just a list of
 steps that we want to apply to our data before modeling. We are stating
 the predictors we want to use and any preprocessing steps like
-imputation that we want carried out. If we type `rec` into the console,
+imputation that we want carried out. If we type `rec_lr` into the console,
 we'll see that it's literally just a list of instructions!
 
 ```{r}
@@ -495,7 +495,7 @@ estimate parameters from our training data. It estimates them and keeps
 them for later for us! If we look at our recipe above, that means that
 it is computing and storing, for example, the medians of our numeric
 predictors and the modes of our nominal predictors. We aren't fitting a
-model here! Let's print `rec_prep` in the console.
+model here! Let's print `rec_prep_lr` in the console.
 
 ```{r}
 rec_prep_lr <- rec_lr |> 
@@ -508,7 +508,7 @@ rec_prep_lr <- rec_lr |>
 We included `step_mutate()` in our recipe. It is appropriate to use
 `step_mutate()` when you are collapsing across levels of a categorical
 variable, but you should **NOT** use this for computed transformations
-(like calculating means, windsorization, etc.). Remember that our
+(like calculating means, winsorization, etc.). Remember that our
 feature engineering steps are occurring after our pre-processing is
 done, and therefore can inadvertently introduce data leakage by using
 information from our validation set.
@@ -517,7 +517,7 @@ information from our validation set.
 information?!**
 
 To understand this, we can actually pull out and see what is stored in
-each step in our `rec_prep` object. If we run the below code, we can see
+each step in our `rec_prep_lr` object. If we run the below code, we can see
 all of our operations laid out.
 
 ```{r}
@@ -542,9 +542,9 @@ rec_prep_lr |> tidy(number = 3) # impute_mode
 The next step is `bake()`. All we are doing here is applying our
 prepared recipe to our data in order to make our features. We aren't
 estimating anything here! We are taking the quantities stored in
-`rec_prep` and are applying them to our data. Remember that we have
+`rec_prep_lr` and are applying them to our data. Remember that we have
 stored parameters above based on our training data. For a concrete
-example, here we will put in the median of all numeric predictors in our
+example, here we will put the median of all numeric predictors in our
 **training data** in for our validation data.
 
 ```{r}
@@ -556,7 +556,7 @@ feat_val_lr <- rec_prep_lr |>
 ```
 
 Now, let's take a look at what these features look like. You can tell
-that the estimates derived from `rec_prep` have been applied because we
+that the estimates derived from `rec_prep_lr` have been applied because we
 have no missing data! This is a great way to sanity check yourself (and
 why we encourage always skimming your features).
 
@@ -654,7 +654,7 @@ this is because we have dummy coded our nominal predictors.
 
 ```{r}
 rec_prep_knn <- rec_knn |> 
-  prep(data = data_trn)
+  prep(training = data_trn)
 
 feat_trn_knn <- rec_prep_knn |> 
   bake(NULL)
@@ -695,7 +695,7 @@ we aren't just overwriting `error_val` every time?** Let's look at the
 `bind_rows()` function.
 
 ```{r}
-error_val <- bind_rows(error_val, # take errror_val, and append the following:
+error_val <- bind_rows(error_val, # take error_val, and append the following:
                        tibble(model = "5nn", # what we want in our model column
                               accuracy = accuracy_vec(feat_val_knn$status, # what we want in our accuracy column
                                                           predict(fit_5nn,
@@ -772,7 +772,7 @@ covariance matrix is the same across all classes
 normal, but the covariance matrix does not need to be the same across
 all classes (each class can have its own covariance matrix!)
 
-Here we show code for two different engines you can use to can run LDA
+Here we show code for two different engines you can use to run LDA
 (and one way to run QDA). Note our two hyperparameters here,
 `frac_common_cov` and `frac_identity`. You could tune on these
 hyperparameters to get some blend of LDA and QDA (both can range
