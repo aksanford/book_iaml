@@ -5,14 +5,14 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
 
 Roadmap:
 
-We are now in the process of building up to a complete, principled workflow for model selection and evaluation. To get there, we are going to work through four resampling methods in order -- getting better with each new technique (kind of).
+We are now in the process of building up to a complete, principled workflow for model selection and evaluation. To get there, we are going to work through four resampling methods in order -- getting better with each new technique (kind of) -- and then put them to use for tuning and evaluation.
 
 1.  Single validation set: the simplest approach, and its flaws
 2.  K-fold cross-validation: more stable, uses all available data
@@ -31,6 +31,8 @@ library(tidymodels)
 
 options(conflicts.policy = "depends.ok")
 
+library(future) # for parallel processing
+
 source("https://github.com/jjcurtin/lab_support/blob/main/fun_ml.R?raw=true")
 source("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.R?raw=true")
 source("https://github.com/jjcurtin/lab_support/blob/main/fun_plots.R?raw=true")
@@ -44,11 +46,10 @@ options(tibble.width = Inf)
 This is the first unit where resampling gets computationally expensive -- we'll be fitting the same model many times across different splits of the data. Since each of these fits is independent (the order doesn't matter and they don't depend on each other), we can run them in parallel across multiple CPU cores. This code sets that up:
 
 ```{r}
-cl <- parallel::makePSOCKcluster(parallel::detectCores(logical = FALSE))
-doParallel::registerDoParallel(cl)
+plan(multisession, workers = parallel::detectCores(logical = FALSE))
 ```
 
-`detectCores(logical = FALSE)` checks how many physical cores your machine has, and `makePSOCKcluster()` creates a cluster of workers to distribute the computation. Once registered, tidymodels functions like `fit_resamples()` and `tune_grid()` will automatically use these cores.
+`detectCores(logical = FALSE)` checks how many physical cores your machine has, and `plan(multisession)` (from the `future` package) sets up that many background R sessions to distribute the computation. Once the plan is set, tidymodels functions like `fit_resamples()` and `tune_grid()` will automatically use these cores. When you're done, `plan(sequential)` switches you back to sequential processing.
 
 #### Caching
 
@@ -328,8 +329,6 @@ fits_knn_boot <- cache_rds(
 
 Plot accuracy as a function of K. If `plot_hyperparameters()` doesn't render, you can use `collect_metrics(fits_knn_boot, summarize = TRUE) |> ggplot(aes(x = neighbors, y = mean)) + geom_line()` as a fallback.
 
-Plot accuracy as a function of K:
-
 ```{r}
 plot_hyperparameters(fits_knn_boot, hp1 = "neighbors", metric = "accuracy")
 ```
@@ -458,6 +457,12 @@ fit_knn_final <-
 -   The test set estimate is a lower bound on the final model's true performance
 
 ### 8. Wrap-up
+
+Let's switch back to sequential processing now that we're done fitting models.
+
+```{r}
+plan(sequential)
+```
 
 **Summary of resampling methods:**
 
