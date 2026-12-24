@@ -28,7 +28,7 @@ To begin, download the following from the course web book (Unit 12):
 
 Your goal is to build the best logistic regression model that you can to predict whether a tweet is about a user drinking alcohol (or not). Similar to the neural networks homework, you will have a lot of flexibility in how you approach this assignment. We will include minimum steps you must consider for model building, but feel free to expand EDA beyond the steps listed in order to build the best model you can.
 
-Your assignment is due Wednesday at 8:00 PM. Let's get started!
+Your assignment is due TBD. Let's get started!
 
 -----
 

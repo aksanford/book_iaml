@@ -1,6 +1,7 @@
 ---
 title: "Unit 08 Lab: Advanced Performance Metrics"
-date: "03/09/2026"
+date: today
+date-format: "[TBD]" # displays "TBD"; when the date is set, use date: "MM/DD/YYYY" and delete this line
 format:
   html:
     embed-resources: true

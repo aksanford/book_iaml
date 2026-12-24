@@ -1,6 +1,7 @@
 ---
 title: "Unit 05 Lab: Resampling Methods"
-date: "02/23/2026"
+date: today
+date-format: "[TBD]" # displays "TBD"; when the date is set, use date: "MM/DD/YYYY" and delete this line
 format:
   html:
     embed-resources: true

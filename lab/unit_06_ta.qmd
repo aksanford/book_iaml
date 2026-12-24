@@ -16,16 +16,16 @@ Welcome to your Unit 6 lab!
 
 ### Exams
 
-This week, you have a regular application assignment due on Friday on
-regularization.
+This week, you have a regular application assignment on regularization
+(due date TBD).
 
-After class on Thursday, you'll be assigned an application exam, which
+You'll also be assigned an application exam (release date TBD), which
 will be very similar to your application assignments -- just a bit
 longer and we won't be able to answer as many in-depth questions. **This
-is due noon on Friday, March 7th**
+is due TBD**
 
-The conceptual exam will be held on **Thursday, March 6th**. Lab next
-week (**Tuesday, March 4th**) will be a review for the conceptual exam.
+The conceptual exam will be held on **TBD**. Lab next week (**TBD**)
+will be a review for the conceptual exam.
 
 ## Quiz questions
 
