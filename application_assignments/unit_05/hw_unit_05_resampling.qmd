@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---   
@@ -37,6 +37,7 @@ options(conflicts.policy = "depends.ok")
 
 ### Load in additional packages (only what you need)
 ```{r}
+library(future) # for parallel processing
 library(xfun, include.only = "cache_rds")
 ```
 
@@ -54,20 +55,19 @@ source("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.R?raw=true")
 Since we are going to use `cache_rds()`, we are also going to include `rerun_setting <- FALSE` in this chunk
 ```{r}
 theme_set(theme_bw())
-options(tibble.width = Inf, dplyr.print_max=Inf)
+options(tibble.width = Inf, tibble.print_max = Inf)
 rerun_setting <- FALSE
 ```
 
 ### Paths
 ```{r}
-path_data <- "application_assignments/unit_05"
+path_data <- "homework/unit_05"
 ```
 
 ### Set up parallel processing
-Note you can type `cl` into your console to see how many cores your computer has. 
+Note you can type `parallel::detectCores(logical = FALSE)` into your console to see how many cores your computer has. 
 ```{r}
-cl <- parallel::makePSOCKcluster(parallel::detectCores(logical = FALSE))
-doParallel::registerDoParallel(cl)
+plan(multisession, workers = parallel::detectCores(logical = FALSE))
 ```
 
 
@@ -80,7 +80,7 @@ Note you can set column types (`col_types = cols()`) or set `show_col_types = FA
 data_all <- 
 ```
 
-Lets skim the data to check mins, maxs, and missing values.
+Let's skim the data to check mins, maxs, and missing values.
 ```{r}
 
 ```
@@ -103,12 +103,12 @@ data_all <- data_all |>
   glimpse()
 ```
 
-Lets skim again to check our new variables   
+Let's skim again to check our new variables   
 ```{r}
 
 ```
 
-Hmm now we have missing data - Lets investigate     
+Hmm now we have missing data - Let's investigate     
 
 If we re-read in the raw data we can look at the different values for our factor variables
 ```{r}
@@ -122,7 +122,7 @@ data_all |>
 
 So now we see some of our ordinal variables have levels not in the data dictionary (i.e., they are not 0, 1, 2, 3, or 4).   
 
-What should we do? Are these errors that need to be corrected? Well thats up to you, the data scientist, to figure out!  If you had access to the researchers who collected these data, you might start by discussing this with them.  Otherwise, you may need to decide on your own  how to proceed.
+What should we do? Are these errors that need to be corrected? Well, that's up to you, the data scientist, to figure out!  If you had access to the researchers who collected these data, you might start by discussing this with them.  Otherwise, you may need to decide on your own how to proceed.
 
 Some possibilities include, but are not limited to:    
 
@@ -141,7 +141,7 @@ data_round |>
 ```
 
 
-There might be no right answer in cases like this and you have to make your best guess. Luckily, we know the people that collected this data. It turns out these scores were averaged across different survey responses and as a result non-integer numbers were introduced. Since, we know that these values are valid we are going to proceed by treating them as numeric variables in our models. We are still going to keep `stressful_event` and `positive_event` as ordinal variables since they have no non-integer values and class our other character variables as before.
+There might be no right answer in cases like this and you have to make your best guess. Luckily, we know the people that collected this data. It turns out these scores were averaged across different survey responses and as a result non-integer numbers were introduced. Since we know that these values are valid we are going to proceed by treating them as numeric variables in our models. We are still going to keep `stressful_event` and `positive_event` as ordinal variables since they have no non-integer values and class our other character variables as before.
 
 ```{r}
 data_all <- data_all |> 
@@ -153,7 +153,7 @@ data_all <- data_all |>
   glimpse()
 ```
 
-Lets skim the data one more time to be sure everything looks good.
+Let's skim the data one more time to be sure everything looks good.
 ```{r}
 data_all |> 
   skim_some()
@@ -429,6 +429,10 @@ Looking back at your two average performance estimates (one from each feature se
 
 **Remember, once your best model is chosen and evaluated you would then want to refit it once on all the data before deploying it for use!**
 
+Now that we're done fitting models, switch back to sequential processing.
+```{r}
+plan(sequential)
+```
 
 ----
 
