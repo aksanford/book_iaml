@@ -447,10 +447,14 @@ Now that we understand the individual components, let's do this properly: use sy
 
 We'll tune `hidden_units` and `learn_rate` using a validation split. With \~686 training observations, a single validation split gives us a reasonable performance estimate without requiring the computational cost of k-fold or bootstrap resampling.
 
+We make the split with `initial_split()` and then use `manual_rset()` to put it in the format that `tune_grid()` expects. This gives the same two-way split as `validation_split()`, which has been deprecated since rsample 1.2.0.
+
 ```{r}
 set.seed(102030)
-splits_validation <- data_trn |>
-  validation_split(prop = 5/6)
+split_validation <- data_trn |>
+  initial_split(prop = 5/6)
+
+splits_validation <- manual_rset(list(split_validation), "validation")
 ```
 
 Define our hyperparameter grid. We haven't explicitly tuned `learn_rate` yet, but it's one of the most important hyperparameters for neural networks. Too high and training diverges, too low and training is very slow.

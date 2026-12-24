@@ -93,12 +93,16 @@ We have ~214 observations after filtering and dropping missing values. Our outco
 
 Let's start with the simplest resampling approach: a single validation set.
 
-First, we create our split. `validation_split()` is similar to `initial_split()` which you've seen before, but it returns a resampling object that works directly with `fit_resamples()` -- so we don't need to manually separate training/test data, prep recipes, and bake features in separate steps. `prop = 0.75` means 75% training, 25% held-out. We stratify on our outcome to maintain balanced class proportions in both sets.
+First, we create our split with `initial_split()`, which you've seen before. Then we wrap it in `manual_rset()`, which returns a resampling object that works directly with `fit_resamples()` -- so we don't need to manually separate training/test data, prep recipes, and bake features in separate steps. `prop = 0.75` means 75% training, 25% held-out. We stratify on our outcome to maintain balanced class proportions in both sets.
+
+You may see `validation_split()` used for this in older code. It has been deprecated since rsample 1.2.0. The two steps below give the same two-way split.
 
 ```{r}
 set.seed(19690127)
-splits_validate <- data_all |>
-  validation_split(prop = 0.75, strata = "species")
+split_validate <- data_all |>
+  initial_split(prop = 0.75, strata = "species")
+
+splits_validate <- manual_rset(list(split_validate), "validation")
 ```
 
 Now our recipe. We'll use only the four numeric predictors for a clean demonstration:

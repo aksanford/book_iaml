@@ -61,22 +61,18 @@ glove_embeddings <- data.table::fread(here::here(path_data, 'glove_twitter.csv')
 
 ### Validation splits
 
-Use the provided splits across all model configurations you consider
+Use the provided splits across all model configurations you consider. We make a single training/validation split with `initial_split()` and then use `manual_rset()` to put it in the format that `fit_resamples()` and `tune_grid()` expect. This gives the same two-way split as `validation_split()`, which has been deprecated since rsample 1.2.0. We don't use `initial_validation_split()` (from Lab 12) because this assignment has no separate test set.
 
 ```{r}
 set.seed(12345)
 
-splits <- data |> 
-  validation_split(strata = "user_drinking")
+split <- data |> 
+  initial_split(prop = 3/4, strata = "user_drinking")
 
-# Pull out indices of training data
-training_ind <- splits |> 
-  unlist(recursive = FALSE)
+splits <- manual_rset(list(split), "validation")
 
-training_ind <- training_ind$splits$in_id
-
-data_train <- data |> 
-  slice(training_ind)
+# Pull out training data
+data_train <- training(split)
 ```
 
 ## Part 1: Cleaning EDA
@@ -132,8 +128,10 @@ Run this code chunk to apply the same split as we did at the beginning to the fu
 
 set.seed(12345)
 
-splits <- cleaned_data |> 
-  validation_split(strata = "user_drinking")
+split <- cleaned_data |> 
+  initial_split(prop = 3/4, strata = "user_drinking")
+
+splits <- manual_rset(list(split), "validation")
 
 ```
 
