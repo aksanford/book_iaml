@@ -207,6 +207,13 @@ Pull out your features (`x`) and outcome (`y`) to be used in calculating feature
 ```
 
 
+Fit your best full model configuration to this feature matrix (i.e., using all of the data). Save your model as `fit_all_data` because the code below will use it.
+
+```{r}
+fit_all_data <- 
+```
+
+
 Use the following code to define your predictor function (`predict_wrapper`) and explainer object (`explain_full`).
 ```{r}
 predict_wrapper <- function(model, newdata) {
