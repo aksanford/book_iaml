@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 editor: 
@@ -22,7 +22,7 @@ website](https://jjcurtin.github.io/book_iaml/).
 
 This script demos some best practices to apply across all application
 assignments and exams. These practices are well-documented in John's
-data wrangling in the [tidyverse
+[data wrangling in the tidyverse
 book](https://jjcurtin.github.io/book_dwvt/).
 
 ### Projects and paths
@@ -117,7 +117,7 @@ Below, we source John's `fun_eda` script, but you are encouraged to
 modify these functions as you see places for improvement and save them
 in your own function script. If you choose to do this and have the
 script locally on your computer (i.e., in your new project folder) you
-can load your functions using `source("my_fun_script.R)`. **Note that
+can load your functions using `source("my_fun_script.R")`. **Note that
 function scripts are an R file not a .qmd file!**
 
 ```{r}
@@ -128,7 +128,7 @@ source("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.R?raw=true")
 For functions from packages outside the tidyverse, you are encouraged to
 use these in two ways.
 
-1.  If you are only going to use the function a couple times, using its
+1.  If you are only going to use the function a couple times, use its
     namespace before the function. For example when we use the `here()`
     function from the `here` package we use it as `here::here()`.
 
@@ -166,33 +166,40 @@ library(stats, include.only = c("mean", "anova"))
 
 ## Debug Suggestions
 
-We recommend you to try fixing any bugs yourself using the following
+We recommend that you try fixing any bugs yourself using the following
 steps as a guide. If you reach out to the TAs or John for help, we will
 expect that you've already tried steps 1 and 2.
 
-**Step 1: Read through the error message** - Common bugs are caused by
-typos, trying to load in a file which does not exist in the directory
-you are calling, an incorrect path specification, or trying to call a
-variable name which doesn't exist (this might happen if you reload your
-environment) - Sometimes, the error message will tell you exactly what's
-going on and you won't need to undertake further debugging!
+**Step 1: Read through the error message**
 
-**Step 2: Search online** - Error messages are not always
-straightforward. When step 1 fails, it's time to search online! - You
-can copy the entirety of the error and directly Google it (99.9% of the
-time, you're not the first person to have encountered a particular
-error) - Online forums (Stackoverflow, Github) are your best friend! -
-LLMs might be helpful, but won't always give you the correct answer; you
-should also keep in mind that we expect you to use *tidy* style coding
-(AKA best practices put forth by the tidyverse folks)
+-   Common bugs are caused by typos, trying to load in a file which does
+    not exist in the directory you are calling, an incorrect path
+    specification, or trying to call a variable name which doesn't exist
+    (this might happen if you reload your environment)
+-   Sometimes, the error message will tell you exactly what's going on
+    and you won't need to undertake further debugging!
 
-**Step 3: Reach out with reproducible examples** - A *reproducible
-example* (or *reprex*) is a simplified version that *reproduces* an
-error you are encountering for the purposes of sharing it with others -
-In this class, we will expect you to create a reprex for TAs/John to
-review if you are encountering a difficulty - Many online forums also
-expect you to produce a reprex (AKA if you don't you will be downvoted
-into eternity)
+**Step 2: Search online**
+
+-   Error messages are not always straightforward. When step 1 fails,
+    it's time to search online!
+-   You can copy the entirety of the error and directly Google it (99.9%
+    of the time, you're not the first person to have encountered a
+    particular error)
+-   Online forums (Stackoverflow, Github) are your best friend!
+-   LLMs might be helpful, but won't always give you the correct answer;
+    you should also keep in mind that we expect you to use *tidy* style
+    coding (AKA best practices put forth by the tidyverse folks)
+
+**Step 3: Reach out with reproducible examples**
+
+-   A *reproducible example* (or *reprex*) is a simplified version that
+    *reproduces* an error you are encountering for the purposes of
+    sharing it with others
+-   In this class, we will expect you to create a reprex for TAs/John to
+    review if you are encountering a difficulty
+-   Many online forums also expect you to produce a reprex (AKA if you
+    don't you will be downvoted into eternity)
 
 ### Debug-along
 
@@ -232,6 +239,8 @@ ames <- read_csv(here::here(path_data, "ames_raw_class.csv")) |>
 **Example 1**
 
 ```{r}
+#| error: true
+
 # Case sensitivity of R
 ames |> mutate(new_col = Sale_Price * 2)
 
@@ -242,6 +251,8 @@ ames |> mutate(new_col = sale_price * 2)
 **Example 2**
 
 ```{r}
+#| error: true
+
 # Size compatibility
 ames |> mutate(new_col = c(1:2))
 
@@ -252,6 +263,8 @@ ames |> mutate(new_col = c(1:nrow(ames)))
 **Example 3**
 
 ```{r}
+#| error: true
+
 # Data type sensitivity
 bind_rows(ames, data.frame(sale_price = c("200000", "220000")))
 
@@ -272,6 +285,8 @@ ames |> summarise(mean = mean(sale_condition))
 **Example 5**
 
 ```{r}
+#| error: true
+
 # Usage of `group_by`
 ames |> group_by(c("sale_condition", "sale_price"))
 
@@ -299,6 +314,8 @@ ames |> mutate(new_col = as.factor(sale_condition)) |> pull(new_col) |> table()
 **Example 7**
 
 ```{r}
+#| error: true
+
 # Type compatibility in `if_else`
 ames |> mutate(new_col = if_else(sale_price > 0, "TRUE", 0))
 # FIX
@@ -310,6 +327,8 @@ ames |> mutate(new_col = if_else(sale_price > 0, "TRUE", "FALSE")) |> glimpse()
 **Example 8**
 
 ```{r}
+#| error: true
+
 # Joining dataframes
 tmp <- data.frame(id = 1:nrow(ames)) |> 
   mutate(new_col = (1:nrow(ames) * 2))
@@ -331,11 +350,13 @@ own. We will go through a reprex tutorial now. You can reference this
 page later
 [here](https://jjcurtin.github.io/book_dwvt/reproducible_examples.html).
 
-Best practices for generating a reprex: 1. The reprex should run
-completely on its own 2. It should NOT require anyone to source other
-scripts 3. It should (almost) never require the person to load data 4.
-It should be as sparse as possible (cut out any extra code) 5. Include
-only necessary packages
+Best practices for generating a reprex:
+
+1.  The reprex should run completely on its own
+2.  It should NOT require anyone to source other scripts
+3.  It should (almost) never require the person to load data
+4.  It should be as sparse as possible (cut out any extra code)
+5.  Include only necessary packages
 
 Now we'll do a simple example together. In one of our error examples
 above, we ran the following code and got an error. We just talked about
@@ -343,6 +364,8 @@ why this error happens, but let's pretend like we have no idea and
 create a reproducible example of it.
 
 ```{r}
+#| error: true
+
 bind_rows(ames, data.frame(sale_price = c("200000", "220000")))
 ```
 
@@ -362,6 +385,8 @@ Now, let's try the same operation above with our new code. Yep -- still
 gives us an error!
 
 ```{r}
+#| error: true
+
 bind_rows(d, data.frame(y = c("200000", "220000")))
 ```
 
@@ -428,7 +453,7 @@ code:
 
 From the menu, go to --\> `Session` --\> `Restart R`
 
-Your first step will always to be to set up your environment, which
+Your first step will always be to set up your environment, which
 we've already reviewed above. We'll paste everything again down here
 since we just cleared our environment.
 
@@ -537,7 +562,7 @@ using the `clean_names()` function from the `janitor` package. We can
 check that this worked using the `names()` function.
 
 ```{r}
-sacramento <- sacramento |> clean_names()
+sacramento <- sacramento |> janitor::clean_names()
 
 sacramento |> names()
 ```
@@ -576,7 +601,7 @@ sacramento |>
 ```
 
 Another important thing to take a look at for sanity checking is our
-minimum and maximum values for numeric values.
+minimum and maximum values for numeric variables.
 
 ```{r}
 sacramento |> 
@@ -640,7 +665,8 @@ create this folder using our new terminal skills.
 We can specify a new path and save our data out here.
 
 ```{r}
-path_tmp <- "/tmp"
+path_tmp <- "tmp"
+dir.create(here::here(path_tmp), showWarnings = FALSE) # in case you haven't created it yet!
 
 splits |> 
   analysis() |> 
@@ -762,7 +788,7 @@ sac_trn |>
   corrplot::corrplot.mixed()
 ```
 
-Grouped box and violin plots an be used for categorical and numerical
+Grouped box and violin plots can be used for categorical and numerical
 bivariate relationships. Let's pull one of our categorical variables as
 an example.
 
