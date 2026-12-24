@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---
@@ -25,13 +25,13 @@ We will be doing another competition this week. You will fit a series of neural 
 
 Note that this week's assignment is less structured than previous assignments, allowing you to make more independent decisions about how to approach all aspects of the modeling process. Try to use the knowledge that you have developed from the work in previous assignments to explore your data, generate features, and examine different model configurations.
 
-For this assignment, you will fit neural networks using `set_engine("brulee")`. The `brulee` package is a pure R implementation. If you haven't already installed it, run `install.packages("brulee")` once before starting.
+For this assignment, you will fit neural networks using `set_engine("brulee")`. The `brulee` package fits neural networks using the `torch` package for R (no Python needed). If you haven't already installed it, run `install.packages("brulee")` and then `torch::install_torch()` once before starting.
 
 Let's get started!
 
 ## Setup
 
-Set up your notebook in this section. You will want to be sure to set your `path_data` and initiate parallel processing here! The `brulee` package should be installed (run `install.packages("brulee")` if needed) but does not need to be explicitly loaded — it is accessed through `tidymodels`/`parsnip`.
+Set up your notebook in this section. You will want to be sure to set your `path_data` and initiate parallel processing here! The `brulee` package should be installed (see the installation note above if needed) but does not need to be explicitly loaded — it is accessed through `tidymodels`/`parsnip`.
 
 ```{r}
 
@@ -114,7 +114,7 @@ feat_test_best <- NA
 ```
 
 ### Fit best model
-Fit your best model in `feat_trn_best.csv` (no resampling). 
+Fit your best model in `feat_trn_best` (no resampling). 
 ```{r}
 best_model <- NULL
 ```
@@ -127,13 +127,13 @@ if (!is.null(best_model)) {
     mutate(quality = predict(best_model, feat_test_best)$.pred_class) |>
     select(quality) |>
     glimpse() |>
-    write_csv(here(path_data, str_c("test_preds_", last_name, ".csv")))
+    write_csv(here::here(path_data, str_c("test_preds_", last_name, ".csv")))
 }
 ```
 
 ## Save & render
-Render this .qmd file with your last name at the end (e.g., hw_unit_10_neural_nets_punturieri.qmd). Make sure you changed "Your name here" at the top of the file to be your own name. Render the file to html. Upload the rendered file and your saved test_preds_lastname.csv to Canvas.  
+Save this .qmd file with your last name at the end (e.g., hw_unit_10_neural_nets_punturieri.qmd). Make sure you changed "Your name here" at the top of the file to be your own name. Render the file to html. Upload the rendered file and your saved test_preds_lastname.csv to Canvas.  
 
-We will assess everyone's predictions in the test, and the winner gets a free lunch from John!
+We will assess everyone's predictions in the test set, and the winner gets a free lunch from John!
 
 **Way to go!!**
