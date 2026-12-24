@@ -4,7 +4,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -171,7 +171,7 @@ We have three hyperparameters here:
 -   `tree_depth()`: maximum number of splits that a tree can have
 -   `min_n()`: the minimum number of data points in a node required for the node to be split further (e.g., at what point will the algorithm decide it doesn't make sense to keep partitioning observations)
 
-`levels` specified how many values to pick for each hyperparameter. These values are chosen across the probable range of each hyperparameter by default. Here, we're saying "pick four evenly spaced values of all of our hyperparameters". 4 x 4 x 4 = 64 possible combinations, which we can see when we print our tibble. The math is mathing!
+`levels` specifies how many values to pick for each hyperparameter. These values are chosen across the probable range of each hyperparameter by default. Here, we're saying "pick four evenly spaced values of all of our hyperparameters". 4 x 4 x 4 = 64 possible combinations, which we can see when we print our tibble. The math is mathing!
 
 ```{r}
 fits_tree <- decision_tree(cost_complexity = tune(),
@@ -185,7 +185,7 @@ fits_tree <- decision_tree(cost_complexity = tune(),
               metrics = metric_set(roc_auc))
 ```
 
-Let's look and see if we picked a sufficient range of hyperparameters to evaluate. `autoplot()` will show us how combinations of different parameters influences our chosen metric. Typically, in these plots we're looking for *peaks*.
+Let's look and see if we picked a sufficient range of hyperparameters to evaluate. `autoplot()` will show us how combinations of different parameters influence our chosen metric. Typically, in these plots we're looking for *peaks*.
 
 ```{r}
 autoplot(fits_tree)
@@ -256,7 +256,7 @@ Let's orient ourselves first:
     -   2% of the sample is classified as responders (yes)
     -   7% of the sample is classified as non-responders (no)
 
-This clearly illustrates the decision-rule process that tree-based algorithms follow and underscores their appeal in terms of interpretability. :s^)
+This clearly illustrates the decision-rule process that tree-based algorithms follow and underscores their appeal in terms of interpretability. :^)
 
 ### Bagged Trees
 
@@ -319,7 +319,7 @@ Random forest varies the number of features that are evaluated at each split (`m
 Let's review our hyperparameters for random forest:
 
 -   `trees`: the number of different trees we're going to "grow"
--   `mtry`: the number of features to randomly select on for each split
+-   `mtry`: the number of features to randomly select for each split
 -   `min_n`: minimum number of observations in a new node (**this is different than `min_n` above**)
 
 ```{r}
@@ -540,9 +540,9 @@ cm |>
 
 **How do we calculate sensitivity and specificity from the confusion matrix?**
 
-Sensitivity: TP / TP + FN = 162 / 162 + 25 = 0.866
+Sensitivity: TP / (TP + FN) = 162 / (162 + 25) = 0.866
 
-Specificity: TN / TN + FP = 116 / 116 + 31 = 0.789
+Specificity: TN / (TN + FP) = 116 / (116 + 31) = 0.789
 
 ### Adjusting the decision threshold
 
