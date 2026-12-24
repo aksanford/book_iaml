@@ -169,7 +169,7 @@ Assign 25% of the data to be our validation set. Stratify this split on the `sal
 
 
 ### Save cleaned files
-Save out your cleaned train and validation sets as csv files and name them `hw_unit_2_trn.csv` and `hw_unit_2_val.csv`.
+Save out your cleaned train and validation sets as csv files and name them `hw_unit_02_trn.csv` and `hw_unit_02_val.csv`.
 
 ```{r}
 
