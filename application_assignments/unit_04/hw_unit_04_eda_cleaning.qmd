@@ -6,7 +6,7 @@ format:
   html: 
     embed-resources: true
     toc: true 
-    toc_depth: 4
+    toc-depth: 4
 editor_options: 
   chunk_output_type: console
 ---
@@ -15,11 +15,11 @@ editor_options:
 
 To begin, download the following from the course web book (Unit 4):
 
-* Three Quarto (.qmd) files: hw_unit_4_eda_cleaning.qmd, hw_unit_4_fit_knn.qmd, & hw_unit_4_fit_rda.qmd)
+* Three Quarto (.qmd) files: hw_unit_04_eda_cleaning.qmd, hw_unit_04_fit_knn.qmd, & hw_unit_04_fit_rda.qmd
 
 * titanic_raw.csv (data to be used for this script to create training & validation)
 
-* titanic_test_cln_no_label.csv (already-cleaned held-out test data with outcome labels removed)
+* titanic_test_cln.csv (already-cleaned held-out test data with outcome labels removed)
 
 * titanic_data_dictionary.png
 
@@ -43,7 +43,7 @@ Next, we load in all of our other packages *after* setting our conflict policy.
 ```{r}
 #| message: false
 #| warning: false
-#| 
+
 library(kableExtra, exclude = "group_rows") # for displaying formatted tables w/ kbl()
 library(janitor, include.only = c("clean_names", "tabyl"))  
 ```
@@ -67,7 +67,7 @@ theme_set(theme_classic()) # maybe you prefer this to classic theme?
 
 ### Read Data
 ```{r}
-path_data <- "application_assignments/unit_04"
+path_data <- "homework/unit_04" # adjust this path to match your own folder structure!
 ```
 
 Read in titanic_raw.csv from your data path using read_csv() and glimpse()
@@ -129,7 +129,7 @@ data_all |>
 
 ### Categorical variables
 
-Print the levels of each categorical variable. Used `walk()` to do all the categorical variables at once.  If needed, correct response levels with conversion errors using `mutate()` and `fct_recode()`. Document observations for categorical levels.
+Print the levels of each categorical variable. Use `walk()` to do all the categorical variables at once.  If needed, correct response levels with conversion errors using `mutate()` and `fct_recode()`. Document observations for categorical levels.
 ```{r}
 # View all categorical response labels
 data_all |> 
@@ -188,4 +188,4 @@ splits |>
 
 ### Next steps
 
-Complete modeling EDA on your cleaned training data so that you're able to do good feature engineering & model fitting, then head to the two model fitting homework scripts (hw_unit_4_fit_knn.qmd, hw_unit_4_fit_rda.qmd). Good luck!
+Complete modeling EDA on your cleaned training data so that you're able to do good feature engineering & model fitting, then head to the two model fitting homework scripts (hw_unit_04_fit_knn.qmd, hw_unit_04_fit_rda.qmd). Good luck!
