@@ -345,7 +345,7 @@ We can now take this and get the posterior probabilities for accuracies for each
 set.seed(11212021)
 
 pp <- perf_mod(acc_all, 
-                    formula = statistic ~ model + (1 | id2/id),
+                    formula = statistic ~ model + (1 | id/id2),
                     iter = 3000, chains = 4,  
                     hetero_var = TRUE,
                     adapt_delta = 0.999)  
@@ -376,7 +376,7 @@ pp_tidy <- pp |>
 
 ci <- pp_tidy |> 
   summary() |>  # pull my upper and lower credible interval
-  mutate(y = 1550) # setting where on my y-axis I want this to display (usually need to play around with)
+  mutate(y = 1850) # setting where on my y-axis I want this to display (usually need to play around with)
 ```
 
 Now we're ready to plot! Let's walk through this line by line.
