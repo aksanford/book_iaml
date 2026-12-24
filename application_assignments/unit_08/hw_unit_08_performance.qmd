@@ -65,7 +65,7 @@ What do you notice about the distribution of your outcome variable? Do you have 
 Hold out 1/3 of the data as a test set for evaluation using the `initial_split()` function. Use the provided seed. Stratify on diagnosis.
 
 ```{r}
-set.seed()
+set.seed(12345)
 
 
 ```
@@ -115,7 +115,7 @@ In this part of this assignment, you will compare the performance of a standard 
 Split `data_train` into 100 bootstrap samples stratified on diagnosis. Use the provided seed.
 
 ```{r}
-set.seed()
+set.seed(12345)
 
 ```
 
