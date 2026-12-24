@@ -5,7 +5,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -301,7 +301,7 @@ ggplot(preds, aes(x = prob)) +
 
 Exercise!
 
-WHERE WOULD YOU PUT A VERTICAL LINE TO SEPERATE THE TWO CLASSES NEATLY?(SPOILER: THIS WILL BE VERY HARD)
+WHERE WOULD YOU PUT A VERTICAL LINE TO SEPARATE THE TWO CLASSES NEATLY? (SPOILER: THIS WILL BE VERY HARD)
 
 Build the ROC curve data and plot it:
 
@@ -339,7 +339,7 @@ auROC interpretation:
 -   \~0.5: no better than random
 -   0.70–0.80: fair discrimination
 -   0.80–0.90: good
--   \< 0.90: excellent
+-   \> 0.90: excellent
 
 auROC has a useful probabilistic interpretation: **it is the probability that the model will assign a higher predicted probability to a randomly selected true positive than to a randomly selected true negative.**
 
