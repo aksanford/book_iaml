@@ -4,7 +4,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    toc_depth: 4
+    toc-depth: 4
 editor_options:
   chunk_output_type: console
 ---
@@ -26,11 +26,12 @@ The tools we learn this week will help you answer questions such as...
 We will be using the drug prediction dataset again that we used a few weeks ago.
 
 Here is the description of that study again:
+
 > Imagine that you are a medical researcher compiling data for a study. You have collected data from a set of patients, all of whom suffer from the same illness. This is a Phase II clinical trial with a single arm, so every patient is receiving the same experimental drug.
 >
 > Your job is to build a model to find out whether or not a future patient with the same illness will respond to this new drug. The features of this dataset are Age, Sex, Blood Pressure, Cholesterol, and Sodium/Potassium Blood Concentrations of the patients, and the target is whether or not the patient responded to the drug (i.e., had significant clinical improvement).
 
-Recall that last time we used this dataset, we wanted to create the best prediction model so that we could assign patients to receive their optimal drug. We are going to set up a model comparison that has us exploring whether or not Sodium/Potassium Blood Concentrations improves our model performance. The other variables in this dataset Age, Sex, Blood Pressure, Cholesterol) are more easily pulled from our patient's medical records, but the medical team you're working with has let you know that they don't really want to be poking their patients with needles every time they come in if they don't have to.
+Recall that last time we used this dataset, we wanted to create the best prediction model so that we could assign patients to receive their optimal drug. We are going to set up a model comparison that has us exploring whether or not Sodium/Potassium Blood Concentrations improve our model performance. The other variables in this dataset (Age, Sex, Blood Pressure, Cholesterol) are more easily pulled from our patients' medical records, but the medical team you're working with has let you know that they don't really want to be poking their patients with needles every time they come in if they don't have to.
 
 **Based on this information, how would you set up this model comparison?**
 
@@ -57,7 +58,7 @@ source("https://github.com/jjcurtin/lab_support/blob/main/fun_eda.R?raw=true")
 source("https://github.com/jjcurtin/lab_support/blob/main/fun_ml.R?raw=true")
 
 theme_set(theme_classic())
-options(tibble.width = Inf, dplyr.print_max=Inf)
+options(tibble.width = Inf, tibble.print_max = Inf)
 
 path_data <- "data/"
 
@@ -76,7 +77,7 @@ data_all <- read_csv(here::here(path_data, "drug_response.csv")) |>
 data_all |> glimpse()
 ```
 
-We'll be using `vfold_cv()` to generate our splits object today (so that we can use repeated k-fold cross-validation splits). **What should I put in as the arguments if I want to to 3x10 cross-validation?**
+We'll be using `vfold_cv()` to generate our splits object today (so that we can use repeated k-fold cross-validation splits). **What should I put in as the arguments if I want to do 3x10 cross-validation?**
 
 ```{r}
 set.seed(11212021)
@@ -221,7 +222,7 @@ collect_metrics(fits_full, summarize = TRUE) |>
 ::: {.callout-tip}
 ## Quick review of `collect_metrics()`
 
-Remember we can either summarize performance across all folds by changing the summarize argument. By setting `summarize = TRUE`, we are asking to see performance across all 30 folds.
+Remember we can summarize performance across all folds by changing the summarize argument. By setting `summarize = TRUE`, we are asking to see performance across all 30 folds.
 
 **But hold on... why are there 84 rows?**
 
@@ -443,7 +444,7 @@ y <- feat_all |>
 We also need three functions that will give us:
 
  - Numeric predictions for computing feature importance (`predict_wrapper()`)
- - An "explainer" object that DALEX can use make calculations (`explain_full()`)
+ - An "explainer" object that DALEX can use to make calculations (`explain_full()`)
  - A wrapper for our performance metric, accuracy, so that we convert 1/0 back to yes/no at the end (`accuracy_wrapper()`)
 
 John created the following functions that we've pulled from the website for us to use today.
@@ -485,7 +486,7 @@ We can take a look at our output numerically. Let's look at how the accuracy of 
 imp_permute
 ```
 
-It may be also be useful to look at these results as a figure.
+It may also be useful to look at these results as a figure.
 
 ```{r}
 plot(imp_permute)
@@ -538,7 +539,7 @@ x_sample <- x |>
   glimpse()
 ```
 
-Then, we'll make use of John's `get_shaps()` function to calculate global Shapley values. This will calculate
+Then, we'll make use of John's `get_shaps()` function to calculate global Shapley values.
 
 ```{r}
 get_shaps <- function(df1){
@@ -584,7 +585,7 @@ local_shaps |>
   coord_flip()
 ```
 
-This isn't covered in the course materials in details, but another visually nice way to look at Shapley values is using Sina plots. This is an extremely basic Sina plot. Note that this doesn't tell us *which* values (e.g., high cholesterol or lower age) are contributing to predicting a greater likelihood of drug response or non-response. It is only showing the *distribution* of contributions. You can make Sina plots even fancier to include these things! See Figure 18.5 on this [page](https://christophm.github.io/interpretable-ml-book/shap.html) for some more plotting inspiration!
+This isn't covered in the course materials in detail, but another visually nice way to look at Shapley values is using Sina plots. This is an extremely basic Sina plot. Note that this doesn't tell us *which* values (e.g., high cholesterol or lower age) are contributing to predicting a greater likelihood of drug response or non-response. It is only showing the *distribution* of contributions. You can make Sina plots even fancier to include these things! See Figure 18.5 on this [page](https://christophm.github.io/interpretable-ml-book/shap.html) for some more plotting inspiration!
 
 ```{r}
 local_shaps |>
