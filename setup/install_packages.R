@@ -67,6 +67,22 @@ local({
     }, error = function(e) NA, warning = function(w) NA)
   }
 
+  # Does torch work? Test it in a separate R process: torch cannot recheck itself
+  # in the session that installed it, and a bad install can crash R
+  torch_works <- function() {
+    old <- Sys.getenv("R_LIBS", unset = NA)
+    on.exit(if (is.na(old)) Sys.unsetenv("R_LIBS") else Sys.setenv(R_LIBS = old))
+    Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
+    script <- tempfile(fileext = ".R")
+    on.exit(unlink(script), add = TRUE)
+    writeLines("cat('RESULT', as.numeric(torch::torch_tensor(2)$mul(21)))",
+               script)
+    out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                    shQuote(script), stdout = TRUE,
+                                    stderr = TRUE))
+    any(grepl("RESULT 42", out))
+  }
+
   # Check that this computer is ready ------------------------------------------
 
   say <- function(...) message("\n== ", ...)
@@ -189,14 +205,13 @@ local({
       Sys.setenv(CUDA = "cpu")
       on.exit(Sys.unsetenv("CUDA"), add = TRUE)
     }
-    torch_ready <- isTRUE(try(torch::torch_is_installed(), silent = TRUE))
+    torch_ready <- torch_works()
     free <- free_gb(lib)
     torch_space <- is.na(free) || free >= torch_gb
     if (!torch_ready && torch_space) {
       say("Downloading the torch libraries for neural networks")
       try(torch::install_torch(reinstall = TRUE, .inform_restart = FALSE))
-      torch_ready <- isTRUE(try(torch::torch_is_installed(recheck = TRUE),
-                                silent = TRUE))
+      torch_ready <- torch_works()
     }
   }
 
