@@ -1,0 +1,177 @@
+---
+title: "Homework Unit 1: Check Your Setup"
+author: "Your name here"
+date: "`r lubridate::today()`"
+format: 
+  html: 
+    embed-resources: true
+    toc: true 
+    toc-depth: 4
+editor_options: 
+  chunk_output_type: console
+---
+
+## General Instructions
+
+Welcome to Psych 752! This assignment gets your computer ready for the semester. When you render this file, it installs every R package you will need, tries a small version of what we do in each unit, and reports what works. You will submit the rendered html file on Canvas to show that you are set up.
+
+You need the current versions of [R](https://cloud.r-project.org) and [RStudio](https://posit.co/download/rstudio-desktop/), about 10 GB of free disk space, and an internet connection. 
+
+### Before you render
+
+1. Fork and clone the course repository, and open this file from the `setup` folder inside your clone.
+
+2. Save this `.qmd` file in the same folder with your last name at the end (e.g., `check_setup_santana.qmd`).
+
+3. Change "Your name here" at the top of the file to your own first and last name.
+
+4. Choose Session > Restart R. Then copy this line into your Console and run it. You only need to do this once. It installs the packages that make rendering possible.
+
+    `install.packages(c("knitr", "rmarkdown", "lubridate"))`
+
+### Render
+
+Click the "render" button at the top of your screen. The first time can take 10 to 30 minutes, and it will look like nothing is happening for much of that. Let it run. After that it takes a few minutes.
+
+## Install packages
+
+This runs `requirements.R`, which installs anything that is missing or out of date.
+
+```{r}
+#| label: requirements
+#| echo: false
+
+# Run a script from this folder in a separate R session that uses the same
+# packages. If something goes badly wrong there, this file still renders.
+run_script <- function(code) {
+  old <- Sys.getenv(c("R_LIBS", "PSYCH752_IN_USE"), unset = NA, names = TRUE)
+  on.exit(for (v in names(old)) {
+    if (is.na(old[[v]])) Sys.unsetenv(v) else do.call(Sys.setenv, as.list(old[v]))
+  })
+  Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep),
+             PSYCH752_IN_USE = paste(loadedNamespaces(), collapse = ","))
+  file <- tempfile(fileext = ".R")
+  on.exit(unlink(file), add = TRUE)
+  writeLines(code, file)
+  out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                  c(shQuote(file), shQuote(results_file)),
+                                  stdout = TRUE, stderr = TRUE))
+  list(ok = is.null(attr(out, "status")), out = as.character(out))
+}
+
+# Leave your user name, which is usually in your home folder, out of the report
+hide_home <- function(x) {
+  homes <- c(path.expand("~"), Sys.getenv(c("HOME", "USERPROFILE")))
+  homes <- unique(homes[nzchar(homes)])
+  homes <- unique(c(homes, gsub("\\", "/", homes, fixed = TRUE)))
+  for (h in homes[order(-nchar(homes))]) x <- gsub(h, "~", x, fixed = TRUE)
+  x
+}
+
+results_file <- tempfile(fileext = ".rds")
+# RStudio runs chunks from the top folder of a project, but renders from here
+folder <- if (file.exists("requirements.R")) "." else "setup"
+has_scripts <- all(file.exists(file.path(folder, c("requirements.R", "checks.R"))))
+
+if (has_scripts) {
+  install <- run_script(sprintf(
+    "ok <- source('%s/requirements.R')$value; quit(status = if (isTRUE(ok)) 0 else 1)",
+    folder))
+  end <- grep("^== Finished", install$out)
+  shown <- if (length(end)) install$out[-seq_len(max(end))] else tail(install$out, 12)
+} else {
+  install <- list(ok = FALSE)
+  shown <- paste("requirements.R and checks.R were not found. Keep this file in",
+                 "the setup folder of your cloned repository and render it again.")
+}
+cat(hide_home(shown), sep = "\n")
+```
+
+## Check your computer
+
+Each check tries something you will do in the course.
+
+* **PASS**: it works.
+* **WARN**: it works, but read the note.
+* **FAIL**: it needs fixing. Follow the note, then render this file again.
+
+```{r}
+#| label: checks
+#| echo: false
+#| results: asis
+
+checks <- list(results = data.frame(status = character(), check = character(),
+                                    note = character()),
+               details = character(), versions = character(), finished = FALSE)
+if (has_scripts) {
+  run <- run_script(sprintf("source('%s/checks.R')", folder))
+  if (file.exists(results_file)) checks <- readRDS(results_file)
+  if (!checks$finished) checks$details <- c(checks$details, tail(run$out, 12))
+}
+
+results <- rbind(
+  data.frame(status = if (install$ok) "PASS" else "FAIL",
+             check = "Install and update packages",
+             note = if (install$ok) "" else "See the message under Install packages."),
+  checks$results
+)
+if (!checks$finished) {
+  results <- rbind(results, data.frame(
+    status = "FAIL", check = "Run all of the checks",
+    note = "The checks stopped early. Render this file again, or ask your TA."))
+}
+
+n_fail <- sum(results$status == "FAIL")
+cat("**", if (n_fail == 0) {
+  "Your computer is ready for the course."
+} else {
+  paste0("Not ready yet: ", n_fail, " of ", nrow(results), " checks failed.")
+}, "**\n\n", sep = "")
+knitr::kable(results, row.names = FALSE, col.names = c("Result", "Check", "Note"))
+```
+
+## Make a table and a plot
+
+Your homework reports will mix code, tables, and plots like these. Check that you can see both in your html file.
+
+```{r}
+#| message: false
+#| warning: false
+#| error: true
+library(tidyverse)
+
+mpg |> 
+  group_by(drv) |> 
+  summarize(n = n(), mean_hwy = mean(hwy)) |> 
+  knitr::kable(digits = 1)
+```
+
+```{r}
+#| error: true
+mpg |> 
+  ggplot(aes(x = displ, y = hwy, color = cty)) +
+  geom_point()
+```
+
+## Details for your TA
+
+```{r}
+#| label: details
+#| echo: false
+cat(R.version.string, "|", sessionInfo()$running, "|", R.version$platform, "\n\n")
+cat("Error messages:",
+    if (length(checks$details)) hide_home(checks$details) else "none", sep = "\n")
+cat("\nPackage versions:\n")
+cat(strwrap(paste(names(checks$versions), checks$versions, collapse = ", "), 75),
+    sep = "\n")
+```
+
+## Save, Render, Upload
+
+Open your rendered html file and look at the results under "Check your computer".
+
+* If you see any FAIL, follow the note next to it and render again. If it still fails, upload the html file anyway and contact your TA. The file tells us what went wrong.
+
+* If nothing failed, upload your rendered html file to Canvas. 
+
+**You are ready to go. Welcome to the course!**

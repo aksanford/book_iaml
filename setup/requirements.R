@@ -1,15 +1,14 @@
 # Psych 752: install and update every R package you need for the semester
 #
-# HOW TO USE
-#   1. Install the current versions of R (https://cloud.r-project.org) and
-#      RStudio (https://posit.co/download/rstudio-desktop/).
-#   2. In RStudio, choose Session > Restart R.
-#   3. Open this file and click "Source" (top right of the editor).
-#   4. When it finishes, restart R again and source check_setup.R.
+# You usually do not need to open this file: rendering check_setup.qmd runs it.
+# Run it yourself if check_setup.qmd tells you to:
+#   1. In RStudio, choose Session > Restart R.
+#   2. Open this file and click "Source" (top right of the editor).
+#   3. When it finishes, restart R again and render check_setup.qmd.
 #
 # Leave it running until you see "Finished". The first run downloads more than
 # 1 GB and can take 10 to 30 minutes. You need about 10 GB of free disk space
-# while it runs. About half of that is freed again once you restart R.
+# while it runs. About half of that is freed again once it is done.
 # It is safe to run again: it only installs what is missing or out of date.
 # Packages that the course does not use are left alone.
 
@@ -156,13 +155,17 @@ local({
   to_do <- c(needed, optional)
   to_do <- to_do[is_behind(to_do)]
 
-  # Windows cannot replace a package while it is in use
-  in_use <- intersect(to_do, loadedNamespaces())
+  # Windows cannot replace a package while it is in use. check_setup.qmd lists the
+  # packages that the render itself is using in PSYCH752_IN_USE.
+  in_use <- c(loadedNamespaces(),
+              strsplit(Sys.getenv("PSYCH752_IN_USE"), ",")[[1]])
+  in_use <- intersect(to_do, in_use)
   if (length(in_use) > 0) {
-    stop("These packages need updating but are in use: ",
-         paste(in_use, collapse = ", "),
-         ".\nChoose Session > Restart R, then run this script again before ",
-         "doing anything else.", call. = FALSE)
+    stop("Nothing was installed, because these packages need updating but are ",
+         "in use: ", paste(in_use, collapse = ", "),
+         ".\nChoose Session > Restart R, open requirements.R, and click Source ",
+         "before doing anything else.\nThen render check_setup.qmd again.",
+         call. = FALSE)
   }
 
   # Install --------------------------------------------------------------------
@@ -240,12 +243,14 @@ local({
     message("Skipped (optional, fine to ignore): ",
             paste(missing_optional, collapse = ", "))
   }
-  if (length(missing) + length(outdated) > 0 || !torch_ready) {
-    message("\nRestart R and run this script once more. If the same lines ",
-            "appear, copy everything\nin the Console and send it to your TA.")
+  ok <- length(missing) + length(outdated) == 0 && torch_ready
+  if (ok) {
+    message("Everything is installed. If you ran this script yourself, restart R ",
+            "(Session > Restart R)\nand render check_setup.qmd.")
   } else {
-    message("Everything is installed. Restart R (Session > Restart R), then ",
-            "run check_setup.R.")
+    message("\nRestart R (Session > Restart R), open requirements.R, and click ",
+            "Source. If the same lines\nappear, copy everything in the Console ",
+            "and send it to your TA.")
   }
-  invisible()
+  invisible(ok)
 })

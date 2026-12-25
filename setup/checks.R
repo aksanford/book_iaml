@@ -1,22 +1,29 @@
-# Psych 752: check that your computer is ready for the semester
+# Psych 752: the checks behind check_setup.qmd
 #
-# HOW TO USE
-#   1. Run install_packages.R first.
-#   2. In RStudio, choose Session > Restart R.
-#   3. Open this file and click "Source" (top right of the editor).
-#
-# It takes a few minutes. Each check tries a small version of something you will
-# do in the course and prints one of these:
+# You do not need to open this file: rendering check_setup.qmd runs it and shows
+# the results. Each check tries a small version of something you will do in the
+# course.
 #   PASS  it works
 #   WARN  it works, but read the note
-#   FAIL  it needs fixing: follow the note, restart R, and run this again
-# If you still see FAIL, send the report file named at the end to your TA.
+#   FAIL  it needs fixing: follow the note, then render check_setup.qmd again
 
 local({
 
   results <- data.frame(status = character(), check = character(),
                         note = character())
   details <- character()
+  versions <- character()
+  finished <- FALSE
+
+  # check_setup.qmd passes the name of a file to save the results in. Save after
+  # every check, so that the results survive if R crashes.
+  results_file <- commandArgs(trailingOnly = TRUE)[1]
+  save_results <- function() {
+    if (is.na(results_file)) return(invisible())
+    saveRDS(list(results = results, details = details, versions = versions,
+                 finished = finished), results_file)
+  }
+
   # keep the plots in a temporary file instead of the Plots pane
   work_dir <- tempfile("check_setup_")
   dir.create(work_dir)
@@ -25,12 +32,16 @@ local({
     results[nrow(results) + 1, ] <<- list(status, check, note)
     message(sprintf("%-5s %s", status, check),
             if (nzchar(note)) paste0("\n        ", note))
+    save_results()
   }
   warn <- function(note) structure(list(note = note), class = "check_warn")
 
+  install_again <- paste("Choose Session > Restart R, open requirements.R, click",
+                         "Source, and then render this file again.")
+
   # Run one check, given as a function. An error means FAIL, and `fix` tells the student what to do.
   # Return warn("...") from the code to give a WARN instead of a PASS.
-  check <- function(name, code, fix = "Run install_packages.R again.") {
+  check <- function(name, code, fix = install_again) {
     out <- tryCatch({
       utils::capture.output(
         value <- suppressWarnings(suppressMessages(code()))
@@ -155,7 +166,7 @@ local({
     record("PASS", "Every course package is installed and loads")
   } else {
     record("FAIL", "Every course package is installed and loads",
-           paste0("Run install_packages.R again. Problem packages: ",
+           paste0(install_again, " Problem packages: ",
                   paste(course_pkgs[!installed], collapse = ", ")))
   }
 
@@ -176,15 +187,23 @@ local({
     library(tidymodels)
   }))
 
-  # Files, internet, and reports -----------------------------------------------
+  # Files, Git, and internet ----------------------------------------------------
 
-  message("\n-- Files, internet, and reports")
+  message("\n-- Files, Git, and internet")
 
   check("Read and write data files", function() {
     file <- file.path(work_dir, "cars.csv")
     write_csv(mtcars, file)
     stopifnot(nrow(read_csv(file, show_col_types = FALSE)) == 32)
   }, "R could not save a file. Send the report to your TA.")
+
+  check("Git works and this folder is a cloned repository", function() {
+    inside <- system2("git", c("rev-parse", "--is-inside-work-tree"),
+                      stdout = TRUE, stderr = TRUE)
+    if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
+  }, paste("Install Git, clone your fork of the course repository, and render",
+           "the copy of this file that is inside the clone. The Git appendix of",
+           "the web book shows how."))
 
   support <- new.env(parent = globalenv())
   check("Load the course's shared functions from GitHub", function() {
@@ -194,45 +213,6 @@ local({
     }
   }, paste("Check your internet connection. A VPN, firewall, or campus",
            "network can also block GitHub."))
-
-  check("Render a Quarto report to HTML", function() {
-    # RStudio comes with its own copy of Quarto
-    quarto <- c(Sys.getenv("QUARTO_PATH"), Sys.which("quarto"),
-                "C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe",
-                "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto",
-                "/usr/local/bin/quarto")
-    quarto <- quarto[nzchar(quarto) & file.exists(quarto)]
-    if (length(quarto) == 0) stop("Quarto was not found")
-    writeLines(c(
-      "---", "title: Test", "format:", "  html:",
-      "    embed-resources: true", "---", "",
-      "```{r}", "#| message: false", "library(ggplot2)",
-      "ggplot(mtcars, aes(wt, mpg)) + geom_point()",
-      "kableExtra::kable_styling(kableExtra::kbl(head(mtcars)))", "```"
-    ), file.path(work_dir, "report.qmd"))
-    old_wd <- setwd(work_dir)
-    on.exit(setwd(old_wd), add = TRUE)
-    # make Quarto use this copy of R and these packages
-    old_env <- Sys.getenv(c("QUARTO_R", "R_LIBS"), unset = NA, names = TRUE)
-    on.exit({
-      for (v in names(old_env)) {
-        if (is.na(old_env[[v]])) Sys.unsetenv(v)
-        else do.call(Sys.setenv, as.list(old_env[v]))
-      }
-    }, add = TRUE)
-    Sys.setenv(QUARTO_R = R.home("bin"),
-               R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
-    # A busy computer can make the first try fail, so allow a second one
-    for (i in 1:2) {
-      out <- system2(quarto[1], c("render", "report.qmd"),
-                     stdout = TRUE, stderr = TRUE)
-      if (file.exists("report.html")) break
-    }
-    if (!file.exists("report.html")) {
-      stop(paste(utils::tail(out, 8), collapse = " "))
-    }
-  }, paste("Update RStudio, which includes Quarto, or install Quarto from",
-           "https://quarto.org/docs/get-started/."))
 
   # Plots ----------------------------------------------------------------------
 
@@ -247,8 +227,7 @@ local({
     save_plot(ggplot(mtcars, aes(wt, mpg, color = hp)) + geom_point())
     save_plot(count(mpg, class, drv) |>
                 ggplot(aes(class, drv, fill = n)) + geom_tile())
-  }, paste("ggplot2 and the packages under it are out of step. Restart R and",
-           "run install_packages.R again."))
+  }, paste("ggplot2 and the packages under it are out of step.", install_again))
 
   check("Combined, correlation, and tree plots", function() {
     p <- ggplot(mtcars, aes(mpg)) + geom_histogram(bins = 10)
@@ -350,7 +329,7 @@ local({
       warn("This computer has one processor core, so big models will be slow.")
     }
   }, paste("If your computer asked whether R may accept network connections,",
-           "choose Allow. Then restart R and run this again."))
+           "choose Allow. Then render this file again."))
 
   check("Save slow results with cache_rds()", function() {
     dir <- paste0(work_dir, "/cache/")
@@ -364,7 +343,7 @@ local({
 
   message("\n-- Later units (these take the longest)")
 
-  torch_fix <- paste("Restart R and run install_packages.R again. On Windows,",
+  torch_fix <- paste(install_again, "On Windows,",
                      "also install the Microsoft Visual C++ Redistributable",
                      "(https://aka.ms/vs/17/release/vc_redist.x64.exe).")
   check("The torch libraries load (unit 10)", function() {
@@ -439,41 +418,15 @@ local({
   # Report ---------------------------------------------------------------------
 
   n <- table(factor(results$status, c("PASS", "WARN", "FAIL")))
-  report <- file.path(getwd(), "setup_report.txt")
   versions <- vapply(course_pkgs, function(p) {
     tryCatch(as.character(utils::packageVersion(p)),
              error = function(e) "MISSING")
   }, character(1))
-  lines <- c(
-    paste("Psych 752 setup report,", format(Sys.time(), "%Y-%m-%d %H:%M")),
-    paste(R.version.string, "|", utils::sessionInfo()$running, "|",
-          R.version$platform),
-    "",
-    paste0(format(results$status, width = 5), " ", results$check,
-           ifelse(nzchar(results$note), paste0("\n        ", results$note), "")),
-    "", "Error messages:", if (length(details)) details else "none",
-    "", "Package versions:", paste(names(versions), versions)
-  )
-  # leave the user's name, which is usually in the home folder, out of the file
-  homes <- unique(c(path.expand("~"), Sys.getenv(c("HOME", "USERPROFILE"))))
-  homes <- homes[nzchar(homes)]
-  homes <- unique(c(homes, gsub("\\", "/", homes, fixed = TRUE)))
-  for (h in homes[order(-nchar(homes))]) {
-    lines <- gsub(h, "~", lines, fixed = TRUE)
-  }
-  saved <- tryCatch({
-    writeLines(lines, report)
-    TRUE
-  }, error = function(e) FALSE, warning = function(w) FALSE)
   unlink(work_dir, recursive = TRUE)
+  finished <- TRUE
+  save_results()
 
   message("\n", n[["PASS"]], " passed, ", n[["WARN"]], " with a note, ",
           n[["FAIL"]], " failed.")
-  if (n[["FAIL"]] == 0) {
-    message("Your computer is ready for the course.")
-  } else {
-    message("Follow the notes next to each FAIL, restart R, and run this again.")
-  }
-  if (saved) message("Report saved to ", report)
   invisible(results)
 })
