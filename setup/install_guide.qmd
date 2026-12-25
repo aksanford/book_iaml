@@ -1,0 +1,184 @@
+---
+title: "Unit 0: Install R, RStudio, and Git"
+format: 
+  html: 
+    embed-resources: true
+    toc: true 
+    toc-depth: 4
+editor_options: 
+  chunk_output_type: console
+---
+
+## Overview
+
+This guide gets your computer ready for Psych 752. Work through it in order. At the end you will have:
+
+* **R**, which runs your code
+* **RStudio**, the program you will write your code in
+* **Git**, which downloads the course materials and keeps them up to date
+* Your own copy of the course materials on your computer
+
+Then you will open `check_setup.qmd`, the Unit 0 homework. It installs the R packages for the course and checks that everything works.
+
+### Before you start
+
+* Set aside about an hour. Much of that is waiting for downloads.
+* You need Windows 11, or a Mac with macOS 15 or newer. The current version of RStudio requires these. If your computer is older, contact your TA before you go on.
+* You need about 10 GB of free disk space.
+* If you already have R, RStudio, or Git, still follow each step. Old versions cause many of the problems that students run into.
+
+## Step 1: Install R
+
+Install R before RStudio.
+
+### Windows
+
+1. Go to <https://cran.r-project.org/bin/windows/base/>.
+
+2. Click the "Download R" link at the top of the page.
+
+3. Open the file you downloaded and accept the default options.
+
+### Mac
+
+1. Find out which chip your Mac has. Choose Apple menu > About This Mac, and look for "Chip" (Apple M1, M2, and so on) or "Processor" (Intel).
+
+2. Go to <https://cran.r-project.org/bin/macosx/>.
+
+3. Under "Latest release", download the file that matches your chip:
+
+    * **Apple chip:** the file that ends in `arm64.pkg`
+    * **Intel:** the file that ends in `x86_64.pkg`
+
+4. Open the file you downloaded and accept the default options.
+
+## Step 2: Install RStudio
+
+1. Go to <https://posit.co/download/rstudio-desktop/> and download the free version of RStudio Desktop for your computer.
+
+2. Open the file you downloaded.
+
+    * **Windows:** accept the default options.
+    * **Mac:** drag RStudio into your Applications folder. Then open it from Applications, not from the download window.
+
+3. Open RStudio. The Console, usually on the left, shows the version of R when it starts. Check that it is R 4.5 or newer. 
+
+If you see an older version on Windows, choose Tools > Global Options > General and change the R version to the one you just installed. Then restart RStudio.
+
+## Step 3: Install Git
+
+### Windows
+
+1. Go to <https://git-scm.com/install/windows> and download the "Git for Windows/x64 Setup" file. 
+
+2. Open the file you downloaded. The default options are fine, with one suggestion: when it asks for a default editor, choose Nano, which is easier for beginners than Vim. 
+
+3. Close RStudio and open it again, so that it can find Git.
+
+4. In RStudio, choose Tools > Global Options > Terminal. Set "New terminals open with" to Git Bash, and click OK.
+
+### Mac
+
+1. In RStudio, choose Tools > Terminal > New Terminal. A Terminal tab opens next to your Console.
+
+2. Type this line in the Terminal and press Enter:
+
+    ``` bash
+    xcode-select --install
+    ```
+
+3. Click "Install" in the window that opens, and wait for it to finish. If you are told that the tools are already installed, you are done.
+
+4. Close RStudio and open it again.
+
+### Check that Git works
+
+In RStudio, choose Tools > Terminal > New Terminal. Type this line in the **Terminal** (not the Console) and press Enter:
+
+``` bash
+git --version
+```
+
+You should see a version number, such as `git version 2.50.0`. 
+
+## Step 4: Make your own copy of the course materials
+
+The course materials are in a repository (a folder that Git keeps track of) on GitHub. You will make your own copy on GitHub, called a **fork**. Then you will download your fork to your computer, which is called **cloning**.
+
+### Fork the course repository
+
+1. If you do not have a GitHub account, create a free one at <https://github.com/signup>.
+
+2. Sign in to GitHub and go to <https://github.com/jjcurtin/book_iaml>.
+
+3. Click "Fork" at the top right. Keep the name `book_iaml`, and click "Create fork".
+
+You are now looking at your fork. Its address is `https://github.com/YOUR-USERNAME/book_iaml`.
+
+### Clone your fork
+
+Type these lines in the Terminal in RStudio, one at a time, and press Enter after each one. 
+
+1. Create a folder for your GitHub repositories. If you are told that it already exists, go on to the next line.
+
+    ``` bash
+    mkdir ~/github
+    ```
+
+2. Go to that folder.
+
+    ``` bash
+    cd ~/github
+    ```
+
+3. Download your fork. Replace `YOUR-USERNAME` with your GitHub username.
+
+    ``` bash
+    git clone https://github.com/YOUR-USERNAME/book_iaml
+    ```
+
+The repository is large, so this can take several minutes. It is finished when you can type in the Terminal again.
+
+Keep the `github` folder where it is. Folders that sync with OneDrive or iCloud, which often include Documents and Desktop, can cause problems with Git.
+
+## Step 5: Check your setup
+
+1. In RStudio, choose File > Open File. 
+
+2. Go to your home folder, and then to `github`, `book_iaml`, and `setup`. Your home folder is the one with your user name:
+
+    * **Windows:** `C:\Users\` followed by your user name
+    * **Mac:** press Cmd + Shift + H in the Open File window to go there
+
+3. Open `check_setup.qmd` and follow the instructions in it. You will submit it on Canvas.
+
+If RStudio offers to install packages when you open the file, you can say yes.
+
+## Getting updates during the semester
+
+We will add and change materials as the course goes on. Your fork does not update by itself, so there are two steps:
+
+1. **Update your fork.** Go to your fork on GitHub, click "Sync fork", and then click "Update branch".
+
+2. **Update your computer.** Type these lines in the Terminal in RStudio:
+
+    ``` bash
+    cd ~/github/book_iaml
+    git pull
+    ```
+
+Before you work on a course file, save it with your last name at the end of its name (e.g., `check_setup_santana.qmd`). If you change the original file, a later `git pull` can fail.
+
+## If something goes wrong
+
+* **"git: command not found" or "git is not recognized":** repeat Step 3, and close and reopen RStudio. On Windows, check that your Terminal is set to Git Bash.
+
+* **"repository not found" when you clone:** check the spelling of your username, and check that you can see your fork on GitHub.
+
+* **"destination path 'book_iaml' already exists":** you have already cloned it. Go on to Step 5.
+
+* **"not a git repository" when you pull:** type `cd ~/github/book_iaml` first.
+
+For anything else, send your TA a screenshot of the message and tell them which step you are on. 
+
+To learn more about the Terminal and Git, see the [Git and Shell Commands appendix](https://jjcurtin.github.io/book_iaml/app_git.html) in the web book.

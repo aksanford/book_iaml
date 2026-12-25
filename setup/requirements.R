@@ -1,14 +1,11 @@
 # Psych 752: install and update every R package you need for the semester
 #
-# You usually do not need to open this file: rendering check_setup.qmd runs it.
-# Run it yourself if check_setup.qmd tells you to:
-#   1. In RStudio, choose Session > Restart R.
-#   2. Open this file and click "Source" (top right of the editor).
-#   3. When it finishes, restart R again and render check_setup.qmd.
+# You do not need to open this file. Run the requirements chunk in
+# check_setup.qmd, which runs this script. Rendering check_setup.qmd also runs it.
 #
 # Leave it running until you see "Finished". The first run downloads more than
 # 1 GB and can take 10 to 30 minutes. You need about 10 GB of free disk space
-# while it runs. About half of that is freed again once it is done.
+# while it runs. About half of that is freed again once you restart R.
 # It is safe to run again: it only installs what is missing or out of date.
 # Packages that the course does not use are left alone.
 
@@ -66,19 +63,22 @@ local({
     }, error = function(e) NA, warning = function(w) NA)
   }
 
-  # Does torch work? Test it in a separate R process: torch cannot recheck itself
-  # in the session that installed it, and a bad install can crash R
-  torch_works <- function() {
+  # Run code in a separate R process that uses the same packages. Torch needs
+  # this: if it loads here, it starts its own install and locks its files.
+  run_separately <- function(code) {
     old <- Sys.getenv("R_LIBS", unset = NA)
     on.exit(if (is.na(old)) Sys.unsetenv("R_LIBS") else Sys.setenv(R_LIBS = old))
     Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
     script <- tempfile(fileext = ".R")
     on.exit(unlink(script), add = TRUE)
-    writeLines("cat('RESULT', as.numeric(torch::torch_tensor(2)$mul(21)))",
-               script)
-    out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
-                                    shQuote(script), stdout = TRUE,
-                                    stderr = TRUE))
+    writeLines(code, script)
+    suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                             shQuote(script), stdout = TRUE, stderr = TRUE))
+  }
+
+  torch_works <- function() {
+    out <- run_separately(
+      "cat('RESULT', as.numeric(torch::torch_tensor(2)$mul(21)))")
     any(grepl("RESULT 42", out))
   }
 
@@ -163,8 +163,8 @@ local({
   if (length(in_use) > 0) {
     stop("Nothing was installed, because these packages need updating but are ",
          "in use: ", paste(in_use, collapse = ", "),
-         ".\nChoose Session > Restart R, open requirements.R, and click Source ",
-         "before doing anything else.\nThen render check_setup.qmd again.",
+         ".\nChoose Session > Restart R, and run the requirements chunk in ",
+         "check_setup.qmd before doing\nanything else. Then render it.",
          call. = FALSE)
   }
 
@@ -212,9 +212,13 @@ local({
     free <- free_gb(lib)
     torch_space <- is.na(free) || free >= torch_gb
     if (!torch_ready && torch_space) {
-      say("Downloading the torch libraries for neural networks")
-      try(torch::install_torch(reinstall = TRUE, .inform_restart = FALSE))
+      say("Downloading the torch libraries for neural networks. This can take ",
+          "several minutes,\n   and you will not see any progress.")
+      torch_log <- run_separately(c(
+        paste0("options(timeout = ", getOption("timeout"), ")"),
+        "torch::install_torch(reinstall = TRUE)"))
       torch_ready <- torch_works()
+      if (!torch_ready) message(paste(utils::tail(torch_log, 15), collapse = "\n"))
     }
   }
 
@@ -245,12 +249,12 @@ local({
   }
   ok <- length(missing) + length(outdated) == 0 && torch_ready
   if (ok) {
-    message("Everything is installed. If you ran this script yourself, restart R ",
-            "(Session > Restart R)\nand render check_setup.qmd.")
+    message("Everything is installed and up to date.",
+            if (interactive()) " Next, render check_setup.qmd.")
   } else {
-    message("\nRestart R (Session > Restart R), open requirements.R, and click ",
-            "Source. If the same lines\nappear, copy everything in the Console ",
-            "and send it to your TA.")
+    message("\nChoose Session > Restart R, and run the requirements chunk in ",
+            "check_setup.qmd again. If the\nsame lines appear, copy everything in ",
+            "the Console and send it to your TA.")
   }
   invisible(ok)
 })

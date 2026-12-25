@@ -36,8 +36,8 @@ local({
   }
   warn <- function(note) structure(list(note = note), class = "check_warn")
 
-  install_again <- paste("Choose Session > Restart R, open requirements.R, click",
-                         "Source, and then render this file again.")
+  install_again <- paste("Choose Session > Restart R, run the requirements chunk,",
+                         "and then render this file again.")
 
   # Run one check, given as a function. An error means FAIL, and `fix` tells the student what to do.
   # Return warn("...") from the code to give a WARN instead of a PASS.
@@ -201,9 +201,9 @@ local({
     inside <- system2("git", c("rev-parse", "--is-inside-work-tree"),
                       stdout = TRUE, stderr = TRUE)
     if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
-  }, paste("Install Git, clone your fork of the course repository, and render",
-           "the copy of this file that is inside the clone. The Git appendix of",
-           "the web book shows how."))
+  }, paste("Follow the install guide (install_guide.qmd) to install Git and clone",
+           "your fork of the course repository. Then render the copy of this file",
+           "that is in the setup folder of your clone."))
 
   support <- new.env(parent = globalenv())
   check("Load the course's shared functions from GitHub", function() {

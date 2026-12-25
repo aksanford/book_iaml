@@ -1,5 +1,5 @@
 ---
-title: "Homework Unit 1: Check Your Setup"
+title: "Homework Unit 0: Check Your Setup"
 author: "Your name here"
 date: "`r lubridate::today()`"
 format: 
@@ -13,33 +13,35 @@ editor_options:
 
 ## General Instructions
 
-Welcome to Psych 752! This assignment gets your computer ready for the semester. When you render this file, it installs every R package you will need, tries a small version of what we do in each unit, and reports what works. You will submit the rendered html file on Canvas to show that you are set up.
+Welcome to Psych 752! This assignment gets your computer ready for the semester. It installs every R package you will need, tries a small version of what we do in each unit, and reports what works. You will submit the rendered html file on Canvas to show that you are set up.
 
-You need the current versions of [R](https://cloud.r-project.org) and [RStudio](https://posit.co/download/rstudio-desktop/), about 10 GB of free disk space, and an internet connection. 
+Before you start, follow the Unit 0 install guide (`install_guide.qmd`). It explains how to install R, RStudio, and Git, and how to fork and clone the course repository. You also need about 10 GB of free disk space and an internet connection. 
 
 ### Before you render
 
-1. Fork and clone the course repository, and open this file from the `setup` folder inside your clone.
+1. Check that you opened this file from the `setup` folder inside your clone of the course repository.
 
 2. Save this `.qmd` file in the same folder with your last name at the end (e.g., `check_setup_santana.qmd`).
 
 3. Change "Your name here" at the top of the file to your own first and last name.
 
-4. Choose Session > Restart R. Then copy this line into your Console and run it. You only need to do this once. It installs the packages that make rendering possible.
+### Install the packages first
 
-    `install.packages(c("knitr", "rmarkdown", "lubridate"))`
+4. Choose Session > Restart R.
 
-### Render
+5. Scroll down to the code chunk under "Install packages" and click the green "Run Current Chunk" arrow at its top right. This installs everything you need, including the packages that make rendering possible. 
 
-Click the "render" button at the top of your screen. The first time can take 10 to 30 minutes, and it will look like nothing is happening for much of that. Let it run. After that it takes a few minutes.
+6. Wait until you see "Finished" in your Console. The first time can take 10 to 30 minutes. If you are told that something is NOT ready or NOT installed, follow the message before you go on. If clicking the arrow does nothing, open `requirements.R` from the same folder and click "Source" instead.
 
-## Install packages
+### Then render
 
-This runs `requirements.R`, which installs anything that is missing or out of date.
+7. Click the "render" button at the top of your screen. This takes a few minutes, and it will look like nothing is happening for much of that. Let it run. 
 
 ```{r}
-#| label: requirements
-#| echo: false
+#| label: helpers
+#| include: false
+
+# You do not need to run or change this chunk. Rendering uses it.
 
 # Run a script from this folder in a separate R session that uses the same
 # packages. If something goes badly wrong there, this file still renders.
@@ -69,22 +71,42 @@ hide_home <- function(x) {
 }
 
 results_file <- tempfile(fileext = ".rds")
-# RStudio runs chunks from the top folder of a project, but renders from here
-folder <- if (file.exists("requirements.R")) "." else "setup"
-has_scripts <- all(file.exists(file.path(folder, c("requirements.R", "checks.R"))))
 
-if (has_scripts) {
+# Install in a separate R session, and show how it ended
+run_requirements <- function(folder) {
   install <- run_script(sprintf(
     "ok <- source('%s/requirements.R')$value; quit(status = if (isTRUE(ok)) 0 else 1)",
     folder))
   end <- grep("^== Finished", install$out)
   shown <- if (length(end)) install$out[-seq_len(max(end))] else tail(install$out, 12)
-} else {
-  install <- list(ok = FALSE)
-  shown <- paste("requirements.R and checks.R were not found. Keep this file in",
-                 "the setup folder of your cloned repository and render it again.")
+  cat(hide_home(shown), sep = "\n")
+  install
 }
-cat(hide_home(shown), sep = "\n")
+
+install <- list(ok = FALSE)
+```
+
+## Install packages
+
+Run this chunk before you render. It runs `requirements.R`, which installs anything that is missing or out of date. Rendering runs it once more, to confirm that nothing is missing.
+
+```{r}
+#| label: requirements
+#| echo: false
+
+# Find the setup folder, wherever RStudio is working
+folders <- c(tryCatch(dirname(.rs.api.getSourceEditorContext()$path),
+                      error = function(e) NULL), ".", "setup")
+folder <- folders[file.exists(file.path(folders, "requirements.R"))][1]
+
+if (is.na(folder)) {
+  message("NOT ready: requirements.R was not found. Keep this file in the setup ",
+          "folder of your\ncloned repository, open it from there, and try again.")
+} else if (interactive()) {
+  source(file.path(folder, "requirements.R"))
+} else {
+  install <- run_requirements(folder)
+}
 ```
 
 ## Check your computer
@@ -103,7 +125,7 @@ Each check tries something you will do in the course.
 checks <- list(results = data.frame(status = character(), check = character(),
                                     note = character()),
                details = character(), versions = character(), finished = FALSE)
-if (has_scripts) {
+if (!is.na(folder)) {
   run <- run_script(sprintf("source('%s/checks.R')", folder))
   if (file.exists(results_file)) checks <- readRDS(results_file)
   if (!checks$finished) checks$details <- c(checks$details, tail(run$out, 12))
