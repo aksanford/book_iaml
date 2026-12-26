@@ -133,7 +133,7 @@ Keep the `github` folder where it is. Folders that sync with OneDrive or iCloud,
 
 1. In RStudio, choose File > Open File. 
 
-2. Go to your home folder, and then to `github`, `book_iaml`, and `setup`. Your home folder is the one with your user name:
+2. Go to your home folder, and then to `github`, `book_iaml`, `lab`, and `unit_00`. Your home folder is the one with your user name:
 
     * **Windows:** `C:\Users\` followed by your user name
     * **Mac:** press Cmd + Shift + H in the Open File window to go there

@@ -19,7 +19,7 @@ Before you start, follow the Unit 0 install guide (`install_guide.qmd`). It expl
 
 ### Before you render
 
-1. Check that you opened this file from the `setup` folder inside your clone of the course repository.
+1. Check that you opened this file from the `lab/unit_00` folder inside your clone of the course repository.
 
 2. Save this `.qmd` file in the same folder with your last name at the end (e.g., `check_setup_santana.qmd`).
 
@@ -94,14 +94,14 @@ Run this chunk before you render. It runs `requirements.R`, which installs anyth
 #| label: requirements
 #| echo: false
 
-# Find the setup folder, wherever RStudio is working
+# Find the unit_00 folder, wherever RStudio is working
 folders <- c(tryCatch(dirname(.rs.api.getSourceEditorContext()$path),
-                      error = function(e) NULL), ".", "setup")
+                      error = function(e) NULL), ".", "lab/unit_00")
 folder <- folders[file.exists(file.path(folders, "requirements.R"))][1]
 
 if (is.na(folder)) {
-  message("NOT ready: requirements.R was not found. Keep this file in the setup ",
-          "folder of your\ncloned repository, open it from there, and try again.")
+  message("NOT ready: requirements.R was not found. Keep this file in the ",
+          "lab/unit_00 folder\nof your cloned repository, open it from there, and try again.")
 } else if (interactive()) {
   source(file.path(folder, "requirements.R"))
 } else {

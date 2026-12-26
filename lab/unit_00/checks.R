@@ -203,7 +203,7 @@ local({
     if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
   }, paste("Follow the install guide (install_guide.qmd) to install Git and clone",
            "the course repository. Then render the copy of this file",
-           "that is in the setup folder of your clone."))
+           "that is in the lab/unit_00 folder of your clone."))
 
   support <- new.env(parent = globalenv())
   check("Load the course's shared functions from GitHub", function() {
