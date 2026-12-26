@@ -101,21 +101,9 @@ git --version
 
 You should see a version number, such as `git version 2.50.0`. 
 
-## Step 4: Make your own copy of the course materials
+## Step 4: Download the course materials
 
-The course materials are in a repository (a folder that Git keeps track of) on GitHub. You will make your own copy on GitHub, called a **fork**. Then you will download your fork to your computer, which is called **cloning**.
-
-### Fork the course repository
-
-1. If you do not have a GitHub account, create a free one at <https://github.com/signup>.
-
-2. Sign in to GitHub and go to <https://github.com/jjcurtin/book_iaml>.
-
-3. Click "Fork" at the top right. Keep the name `book_iaml`, and click "Create fork".
-
-You are now looking at your fork. Its address is `https://github.com/YOUR-USERNAME/book_iaml`.
-
-### Clone your fork
+The course materials are in a repository (a folder that Git keeps track of) on GitHub. You will download a copy of it to your computer, which is called **cloning**. You do not need a GitHub account.
 
 Type these lines in the Terminal in RStudio, one at a time, and press Enter after each one. 
 
@@ -131,10 +119,10 @@ Type these lines in the Terminal in RStudio, one at a time, and press Enter afte
     cd ~/github
     ```
 
-3. Download your fork. Replace `YOUR-USERNAME` with your GitHub username.
+3. Download the course repository.
 
     ``` bash
-    git clone https://github.com/YOUR-USERNAME/book_iaml
+    git clone https://github.com/jjcurtin/book_iaml
     ```
 
 The repository is large, so this can take several minutes. It is finished when you can type in the Terminal again.
@@ -156,16 +144,14 @@ If RStudio offers to install packages when you open the file, you can say yes.
 
 ## Getting updates during the semester
 
-We will add and change materials as the course goes on. Your fork does not update by itself, so there are two steps:
+We will add and change materials as the course goes on. To get the latest version, type these lines in the Terminal in RStudio:
 
-1. **Update your fork.** Go to your fork on GitHub, click "Sync fork", and then click "Update branch".
+``` bash
+cd ~/github/book_iaml
+git pull
+```
 
-2. **Update your computer.** Type these lines in the Terminal in RStudio:
-
-    ``` bash
-    cd ~/github/book_iaml
-    git pull
-    ```
+You only clone once. After that, `git pull` is all you need.
 
 Before you work on a course file, save it with your last name at the end of its name (e.g., `check_setup_santana.qmd`). If you change the original file, a later `git pull` can fail.
 
@@ -173,7 +159,7 @@ Before you work on a course file, save it with your last name at the end of its 
 
 * **"git: command not found" or "git is not recognized":** repeat Step 3, and close and reopen RStudio. On Windows, check that your Terminal is set to Git Bash.
 
-* **"repository not found" when you clone:** check the spelling of your username, and check that you can see your fork on GitHub.
+* **"repository not found" when you clone:** check that you typed the address exactly as it appears in Step 4.
 
 * **"destination path 'book_iaml' already exists":** you have already cloned it. Go on to Step 5.
 

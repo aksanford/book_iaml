@@ -202,7 +202,7 @@ local({
                       stdout = TRUE, stderr = TRUE)
     if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
   }, paste("Follow the install guide (install_guide.qmd) to install Git and clone",
-           "your fork of the course repository. Then render the copy of this file",
+           "the course repository. Then render the copy of this file",
            "that is in the setup folder of your clone."))
 
   support <- new.env(parent = globalenv())
