@@ -1,5 +1,5 @@
 ---
-title: "Unit 0: Install R, RStudio, and Git"
+title: "Unit 0: Tech Setup"
 format: 
   html: 
     embed-resources: true
@@ -25,7 +25,7 @@ Then you will open `check_setup.qmd`, the Unit 0 homework. It installs the R pac
 * Set aside about an hour. Much of that is waiting for downloads.
 * You need Windows 11, or a Mac with macOS 15 or newer. The current version of RStudio requires these. If your computer is older, contact your TA before you go on.
 * You need about 10 GB of free disk space.
-* If you already have R, RStudio, or Git, still follow each step. Old versions cause many of the problems that students run into.
+* If you already have R, RStudio, or Git, still follow each step or otherwise make sure that each are up to date. Running old software versions is a common cause of issues.
 
 ## Step 1: Install R
 
