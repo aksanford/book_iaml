@@ -165,7 +165,7 @@ Before you work on a course file, save it with your last name at the end of its 
 
 * **"not a git repository" when you pull:** type `cd ~/github/book_iaml` first.
 
-* **`check_setup.qmd` does not render:** contact your TA. Include a screenshot of the message and tell them what device you are using (e.g., MacBook Air M2, or Surface Laptop 7 with Windows 11).
+* **`check_setup.qmd` does not render:** send your TA a message. Say what device you are using (e.g., MacBook Air M2, or Surface Laptop 7 with Windows 11), and paste in the error from the Console. If the error is not in the Console, look in the Render or Background Jobs tab next to it.
 
 For anything else, send your TA a screenshot of the message and tell them which step you are on. 
 
