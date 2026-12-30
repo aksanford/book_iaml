@@ -1,7 +1,7 @@
 # Psych 752: install and update every R package you need for the semester
 #
 # You do not need to open this file. Run the requirements chunk in
-# check_setup.qmd, which runs this script. Rendering check_setup.qmd also runs it.
+# hw_unit_00_setup.qmd, which runs this script. Rendering hw_unit_00_setup.qmd also runs it.
 #
 # Leave it running until you see "Finished". The first run downloads more than
 # 1 GB and can take 10 to 30 minutes. You need about 10 GB of free disk space
@@ -155,7 +155,7 @@ local({
   to_do <- c(needed, optional)
   to_do <- to_do[is_behind(to_do)]
 
-  # Windows cannot replace a package while it is in use. check_setup.qmd lists the
+  # Windows cannot replace a package while it is in use. hw_unit_00_setup.qmd lists the
   # packages that the render itself is using in PSYCH752_IN_USE.
   in_use <- c(loadedNamespaces(),
               strsplit(Sys.getenv("PSYCH752_IN_USE"), ",")[[1]])
@@ -164,7 +164,7 @@ local({
     stop("Nothing was installed, because these packages need updating but are ",
          "in use: ", paste(in_use, collapse = ", "),
          ".\nChoose Session > Restart R, and run the requirements chunk in ",
-         "check_setup.qmd before doing\nanything else. Then render it.",
+         "hw_unit_00_setup.qmd before doing\nanything else. Then render it.",
          call. = FALSE)
   }
 
@@ -250,10 +250,10 @@ local({
   ok <- length(missing) + length(outdated) == 0 && torch_ready
   if (ok) {
     message("Everything is installed and up to date.",
-            if (interactive()) " Next, render check_setup.qmd.")
+            if (interactive()) " Next, render hw_unit_00_setup.qmd.")
   } else {
     message("\nChoose Session > Restart R, and run the requirements chunk in ",
-            "check_setup.qmd again. If the\nsame lines appear, copy everything in ",
+            "hw_unit_00_setup.qmd again. If the\nsame lines appear, copy everything in ",
             "the Console and send it to your TA.")
   }
   invisible(ok)

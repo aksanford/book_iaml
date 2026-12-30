@@ -16,15 +16,14 @@ This guide gets your computer ready for Psych 752. Work through it in order. At 
 * **R**, which runs your code
 * **RStudio**, the program you will write your code in
 * **Git**, which downloads the course materials and keeps them up to date
-* Your own copy of the course materials on your computer
+* Your own copy of the course materials on your computer, copied using GitHub
 
-Then you will open `check_setup.qmd`, the Unit 0 homework. It installs the R packages for the course and checks that everything works.
+Then you will open `hw_unit_00_setup.qmd`, the Unit 0 homework. It installs the R packages for the course and checks that everything works.
 
 ### Before you start
 
-* Set aside about an hour. Much of that is waiting for downloads.
-* You need Windows 11, or a Mac with macOS 15 or newer. The current version of RStudio requires these. If your computer is older, contact your TA before you go on.
-* You need about 10 GB of free disk space.
+* This guide will cover setup using a computer with Windows 11, or an Apple device with macOS 15 or newer. Update your computer fully before proceeding, and contact your TA if your computer is too old to run these versions. Many distributions of Linux would also work for this course, but setup becomes largely your responsibility.
+
 * If you already have R, RStudio, or Git, still follow each step or otherwise make sure that each are up to date. Running old software versions is a common cause of issues.
 
 ## Step 1: Install R
@@ -133,12 +132,12 @@ Keep the `github` folder where it is. Folders that sync with OneDrive or iCloud,
 
 1. In RStudio, choose File > Open File. 
 
-2. Go to your home folder, and then to `github`, `book_iaml`, `lab`, and `unit_00`. Your home folder is the one with your user name:
+2. Go to your home folder, and then to `github`, `book_iaml`, `application_assignments`, and `unit_00`. Your home folder is the one with your user name:
 
     * **Windows:** `C:\Users\` followed by your user name
     * **Mac:** press Cmd + Shift + H in the Open File window to go there
 
-3. Open `check_setup.qmd` and follow the instructions in it. You will submit it on Canvas.
+3. Open `hw_unit_00_setup.qmd` and follow the instructions in it. You will submit a rendered HTML of it on Canvas.
 
 If RStudio offers to install packages when you open the file, you can say yes.
 
@@ -153,7 +152,7 @@ git pull
 
 You only clone once. After that, `git pull` is all you need.
 
-Before you work on a course file, save it with your last name at the end of its name (e.g., `check_setup_santana.qmd`). If you change the original file, a later `git pull` can fail.
+Before you work on a course file, save it with your last name at the end of its name (e.g., `hw_unit_00_setup_santana.qmd`). If you change the original file, a later `git pull` can fail.
 
 ## If something goes wrong
 
@@ -165,7 +164,7 @@ Before you work on a course file, save it with your last name at the end of its 
 
 * **"not a git repository" when you pull:** type `cd ~/github/book_iaml` first.
 
-* **`check_setup.qmd` does not render:** send your TA a message. Say what device you are using (e.g., MacBook Air M2, or Surface Laptop 7 with Windows 11), and paste in the error from the Console. If the error is not in the Console, look in the Render or Background Jobs tab next to it.
+* **`hw_unit_00_setup.qmd` does not render:** send your TA a message. Say what device you are using (e.g., MacBook Air M2, or Surface Laptop 7 with Windows 11), and paste in the error from the Console. If the error is not in the Console, look in the Render or Background Jobs tab next to it.
 
 For anything else, send your TA a screenshot of the message and tell them which step you are on. 
 

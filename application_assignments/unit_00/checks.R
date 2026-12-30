@@ -1,11 +1,11 @@
-# Psych 752: the checks behind check_setup.qmd
+# Psych 752: the checks behind hw_unit_00_setup.qmd
 #
-# You do not need to open this file: rendering check_setup.qmd runs it and shows
+# You do not need to open this file: rendering hw_unit_00_setup.qmd runs it and shows
 # the results. Each check tries a small version of something you will do in the
 # course.
 #   PASS  it works
 #   WARN  it works, but read the note
-#   FAIL  it needs fixing: follow the note, then render check_setup.qmd again
+#   FAIL  it needs fixing: follow the note, then render hw_unit_00_setup.qmd again
 
 local({
 
@@ -15,7 +15,7 @@ local({
   versions <- character()
   finished <- FALSE
 
-  # check_setup.qmd passes the name of a file to save the results in. Save after
+  # hw_unit_00_setup.qmd passes the name of a file to save the results in. Save after
   # every check, so that the results survive if R crashes.
   results_file <- commandArgs(trailingOnly = TRUE)[1]
   save_results <- function() {
@@ -201,9 +201,9 @@ local({
     inside <- system2("git", c("rev-parse", "--is-inside-work-tree"),
                       stdout = TRUE, stderr = TRUE)
     if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
-  }, paste("Follow the install guide (install_guide.qmd) to install Git and clone",
+  }, paste("Follow the Unit 0 lab guide (lab/unit_00_ta.qmd) to install Git and clone",
            "the course repository. Then render the copy of this file",
-           "that is in the lab/unit_00 folder of your clone."))
+           "that is in the application_assignments/unit_00 folder of your clone."))
 
   support <- new.env(parent = globalenv())
   check("Load the course's shared functions from GitHub", function() {
