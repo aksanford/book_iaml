@@ -1,5 +1,21 @@
 # Course Materials {.unnumbered}
 
+## Unit 0: Tech Setup
+
+Complete this unit before Unit 1. It gets your computer ready for the semester.
+
+**Lab Materials**
+
+- [Setup guide](lab/unit_00_ta.qmd): install R, RStudio, and Git, and clone the course repository
+
+**Application Assignment**
+
+- [qmd](application_assignments/unit_00/hw_unit_00_setup.qmd): install the course packages and check your setup. Open this file from your clone of the course repository, because it needs the other files in its folder.
+
+- Submit the rendered html file on Canvas.
+
+--------------------------------------------------------------------------------
+
 ## Unit 1: Overview
 
 **Reading**
