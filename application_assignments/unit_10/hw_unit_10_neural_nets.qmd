@@ -13,7 +13,7 @@ editor_options:
 
 ## Introduction
 
-To begin, find the following files in the `application_assignments/unit_10` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into your own homework folder for this unit. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 10) instead:
+To begin, find the following files in the `application_assignments/unit_10` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into the `homework/unit_10` folder of your iaml project. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 10) instead:
 
 * `hw_unit_10_neural_nets.qmd` (notebook for this assignment)
 

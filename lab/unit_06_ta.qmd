@@ -156,10 +156,13 @@ options(tibble.width = Inf)
 rerun_setting <- TRUE
 ```
 
-Next, load in your data which is called `attrition.csv`. You will load
-in your data either from the `data` folder in GitHub or by downloading
-the provided dataset and loading it in from a local folder. Use
-`here::here()` and relative paths.
+Next, load in your data which is called `attrition.csv`. You will find it
+in the `data` folder of your clone of the course repository (run `git
+pull` first to get the latest version). Copy it into a folder called
+`data` in your iaml project, along with `concrete.csv`, which we use later
+in this lab. If something isn't working with your clone, you can download
+both from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html)
+(Unit 6) instead. Use `here::here()` and relative paths.
 
 ```{r}
 data_all <-

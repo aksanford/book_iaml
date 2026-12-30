@@ -13,7 +13,7 @@ editor_options:
 
 ## Assignment overview
 
-To begin, find the first two files below in the `application_assignments/unit_12` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into your own homework folder for this unit. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 12) instead. The third file, `glove_twitter.csv`, is too large for the repository, so everyone needs to download it from the course website:
+To begin, find the first two files below in the `application_assignments/unit_12` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into the `homework/unit_12` folder of your iaml project. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 12) instead. The third file, `glove_twitter.csv`, is too large for the repository, so everyone needs to download it from the course website and save it in the same `homework/unit_12` folder:
 
 * `hw_unit_12_nlp.qmd` (notebook for this assignment)
 

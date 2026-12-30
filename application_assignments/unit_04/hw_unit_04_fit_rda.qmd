@@ -15,7 +15,7 @@ editor_options:
 
 **NOTE:** If you have not yet worked through **`hw_unit_04_eda_cleaning.qmd`**, you are in the wrong place. Start there!
 
-To begin fitting models, you will use the following files, which you copied from your clone of the course repository when you started the cleaning script:
+To begin fitting models, you will use the following files, which you copied from your clone of the course repository into `homework/unit_04` when you started the cleaning script:
 
 * Two Quarto (.qmd) files: **`hw_unit_04_fit_knn.qmd`**, & **`hw_unit_04_fit_rda.qmd`**
 

@@ -14,6 +14,14 @@ editor_options:
 
 ## Introduction
 
+To begin, find the following files in the `application_assignments/unit_05` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into the `homework/unit_05` folder of your iaml project. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 5) instead:
+
+* `hw_unit_05_resampling.qmd` (notebook for this assignment)
+
+* `smoking_ema.csv` (data for this assignment)
+
+* `data_dictionary.csv` (data dictionary for this dataset)
+
 In this assignment, you will select among model configurations using resampling methods. This includes training models with 2 different feature sets (specified in your recipe) and tuning hyperparameters (`k` in KNN).
 
 -----

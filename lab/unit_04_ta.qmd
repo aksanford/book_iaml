@@ -58,12 +58,13 @@ machine).
 
 **How can I practice using git in this class?**
 
-As you've noticed, we put all assignments and labs up on the course
-website. Another way to access these materials is by using the *git
-pull* command to make sure you have the most updated version of the
-assignment or lab you are looking for, and then opening it from your
-GitHub folder. This is an alternative to manually downloading
-assignments through links.
+Your clone is where you get the files for every assignment and lab. Use
+the *git pull* command to make sure you have the most updated version,
+and then find the files you need in the clone. Before you work on an
+assignment, copy its files into the homework folder of your iaml project
+(e.g., `homework/unit_04`). If something isn't working with your clone,
+you can download the files from the [course
+website](https://jjcurtin.github.io/book_iaml/course_materials.html) instead.
 
 In a real workflow with collaborators, you would also be making your own
 changes and *pushing* them up so that your collaborators can access
