@@ -13,7 +13,7 @@ editor_options:
 
 ## Assignment overview
 
-To begin, download the following from the course web book (Unit 4):
+To begin, find the following files in the `application_assignments/unit_04` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into your own homework folder for this unit. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 4) instead:
 
 * Three Quarto (.qmd) files: hw_unit_04_eda_cleaning.qmd, hw_unit_04_fit_knn.qmd, & hw_unit_04_fit_rda.qmd
 
@@ -23,9 +23,9 @@ To begin, download the following from the course web book (Unit 4):
 
 * titanic_data_dictionary.png
 
-The data for this week's assignment (across all scripts) will be the Titanic dataset, which contains survival outcomes and passenger characteristics for the Titanic's passengers. You can find information about the dataset in the data dictionary (available for download from the course website). This is a popular dataset that has been used for machine learning competitions and is noted for being a fun and easy introduction into data science. There is tons of information on how others have worked with this dataset online, and you are encouraged to incorporate knowledge that others have gained if you want! However, only code from the class web book will be needed for full credit on this assignment.
+The data for this week's assignment (across all scripts) will be the Titanic dataset, which contains survival outcomes and passenger characteristics for the Titanic's passengers. You can find information about the dataset in the data dictionary (`titanic_data_dictionary.png`). This is a popular dataset that has been used for machine learning competitions and is noted for being a fun and easy introduction into data science. There is tons of information on how others have worked with this dataset online, and you are encouraged to incorporate knowledge that others have gained if you want! However, only code from the class web book will be needed for full credit on this assignment.
 
-In this script, you will step through cleaning EDA on the full dataset. To keep this assignment to a manageable length, we have included all the code here for cleaning. This script starts with reading in the raw .csv file that you downloaded & finishes with writing out cleaned training and validation files. We have already held out a separate test set for final model evaluation. You will need to run the code in this script to clean the raw data before moving onto modeling EDA. Note that you WILL need to adjust file paths for this script to work for you; those spots in the script are clearly marked. **Do not start working on the fit_knn or fit_rda scripts until you have completed this cleaning script and generated the cleaned training and validation files**
+In this script, you will step through cleaning EDA on the full dataset. To keep this assignment to a manageable length, we have included all the code here for cleaning. This script starts with reading in the raw .csv file & finishes with writing out cleaned training and validation files. We have already held out a separate test set for final model evaluation. You will need to run the code in this script to clean the raw data before moving onto modeling EDA. Note that you WILL need to adjust file paths for this script to work for you; those spots in the script are clearly marked. **Do not start working on the fit_knn or fit_rda scripts until you have completed this cleaning script and generated the cleaned training and validation files**
 
 -----
 
@@ -79,7 +79,7 @@ data_all <- read_csv(here::here(path_data, "titanic_raw.csv"),
 
 ### Review the Data Dictionary
 
-Look at the data dictionary available for download from the course website to understand the different variables. Reference this as needed while you perform cleaning checks below and modeling EDA/feature engineering in future scripts.
+Look at the data dictionary (`titanic_data_dictionary.png`) to understand the different variables. Reference this as needed while you perform cleaning checks below and modeling EDA/feature engineering in future scripts.
 
 ### Perform Basic Cleaning
 

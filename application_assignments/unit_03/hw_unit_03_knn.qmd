@@ -21,8 +21,13 @@ first and last name at the top of this document where it says "Your name
 here".
 
 This homework aligns with **Unit 3 Exploratory Introduction to
-Regression Models** in the course web book, where you can download all
-materials required for this assignment:
+Regression Models** in the course web book. To begin, find the following
+files in the `application_assignments/unit_03` folder of your clone of
+the course repository (run `git pull` first to get the latest
+versions). Copy them into your own homework folder for this unit. If
+something isn't working with your clone, you can download them from the
+[course website](https://jjcurtin.github.io/book_iaml/course_materials.html)
+(Unit 3) instead:
 
 **Two Markdown files (`hw_unit_03_lm.qmd` and `hw_unit_03_knn.qmd`):** We
 will have separate files for fitting lm and knn models for this

@@ -13,7 +13,7 @@ editor_options:
 
 ## Assignment overview
 
-To begin, download the following from the course web book (Unit 12):
+To begin, find the first two files below in the `application_assignments/unit_12` folder of your clone of the course repository (run `git pull` first to get the latest versions). Copy them into your own homework folder for this unit. If something isn't working with your clone, you can download them from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 12) instead. The third file, `glove_twitter.csv`, is too large for the repository, so everyone needs to download it from the course website:
 
 * `hw_unit_12_nlp.qmd` (notebook for this assignment)
 
@@ -155,7 +155,7 @@ At a minimum, fit at least 3 model configurations:
 
 * An n-gram BoW model (using either bigrams, combination of unigrams and bigrams, etc.)
 
-* A model using pretrained Twitter embeddings (provided in homework files in web book, you can use `data.table::fread()` to open this file)
+* A model using pretrained Twitter embeddings (`glove_twitter.csv` from the course website, you can use `data.table::fread()` to open this file)
 
 You may end up considering more than just three model configurations. Across these configurations, also consider:
 
