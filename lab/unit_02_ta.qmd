@@ -29,28 +29,22 @@ book](https://jjcurtin.github.io/book_dwvt/).
 
 Most application assignments will require you to read in csv files. To
 avoid problems with paths and working directories, we encourage you all
-to work from an IAML R Project and use relative paths. In lab, we will
-always be working from `book_iaml`.
+to work from an RStudio project and use relative paths. In lab, we will
+always be working from the `iaml` project that you made in Unit 0.
 
-Let's do this now!
+Let's open it now!
 
-#### Create a new project
+#### Open your iaml project
 
-Go to `File` --\> `New Project` --\> `Existing Directory` --\>
-`Create Project`
+Go to `File` --\> `Open Project`, and choose the project file in your
+`iaml` folder (reopen `unit_02_lab.qmd`).
 
-Note that if you're not working in a version of `book_iaml` that you've
-cloned, you can also create a new directory.
+If you haven't made this project yet, follow Step 5 of the Unit 0 setup
+guide (`lab/unit_00_ta.qmd`). Keep your `iaml` folder outside your clone
+of the course repository (`book_iaml`).
 
-We consider it best practice to put your project in the root of your
-folder (in our case, it will be in `book_iaml`). Then, give it whatever
-name you'd like (e.g., `iaml`, `iaml_2026`, `psych_752`).
-
-If you open up your file explorer, you should now see that folder with
-the project in it.
-
-Let's switch over to our project now! Go to `File` --\> `Open Project`
-(reopen `unit_02_lab.qmd`)
+If you open up your file explorer, you should see your `iaml` folder with
+the project file in it.
 
 #### Setting up files and navigating in the terminal
 
@@ -220,6 +214,10 @@ We'll review this with you briefly.
 First, we define a string that tells us what folder we eventually want
 to be looking in. This path should be written *relative* to where your
 project is.
+
+The data files for our labs are in the `data` folder of your clone. Make
+a folder called `data` in your `iaml` project, and copy the files you
+need for each lab into it. For this lab, copy `ames_raw_class.csv`.
 
 ```{r}
 path_data <- "data/"
