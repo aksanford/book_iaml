@@ -6,11 +6,11 @@ Complete this unit before Unit 1. It gets your computer ready for the semester.
 
 **Lab Materials**
 
-- [Setup guide](lab/unit_00_ta.qmd): install R, RStudio, and Git, and clone the course repository
+- [Setup guide](lab/unit_00_ta.qmd): install R, RStudio, and Git, clone the course repository, and set up your iaml project
 
 **Application Assignment**
 
-- [qmd](application_assignments/unit_00/hw_unit_00_setup.qmd): install the course packages and check your setup. Open this file from your clone of the course repository, because it needs the other files in its folder.
+- [qmd](application_assignments/unit_00/hw_unit_00_setup.qmd): install the course packages and check your setup. Copy this file from your clone of the course repository into the `homework/unit_00` folder of your iaml project, as the setup guide explains. It needs these two scripts in the same folder: [requirements.R](application_assignments/unit_00/requirements.R); [checks.R](application_assignments/unit_00/checks.R)
 
 - Submit the rendered html file on Canvas.
 

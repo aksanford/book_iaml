@@ -13,11 +13,11 @@ editor_options:
 
 ## Introduction to Application Assignments
 
-Welcome to your first homework assignment! Please enter your first and last name at the top of this document where it says "Your name here".
+Welcome to your first homework (a.k.a. application assignments)! Please enter your first and last name at the top of this document where it says "Your name here".
 
-Everything you need to complete this assignment is in your clone of the course repository, which you made in Unit 0. Before you start, run `git pull` in the clone to get the latest versions. Then find the files below in its `application_assignments/unit_02` folder and copy them into the `homework/unit_02` folder of your iaml project (see the notes on file management below for how to set this up). If something isn't working with your clone, you can download the files from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 2) instead. The files are:
+Everything you need to complete this assignment is in your clone of the course repository. Before you start, run `git pull` in the clone to get the latest versions. Then find the files below in its `application_assignments/unit_02` folder and copy them into a separate `homework/unit_02` folder anywhere outside of the clone. (see the notes on file management below). You can also download the files from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) (Unit 2) instead. You will need:
 
-- **Two markdown files (hw_unit_02_cleaning.qmd and hw_unit_02_modeling.qmd):** To complete this homework (and the other homeworks) type all responses directly into these Quarto markdown files. To learn more about Quarto and working in markdown files, see the Quarto chapter of R for Data Science 2E and [help on markdown](https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto website
+- **Two markdown files (hw_unit_02_cleaning.qmd and hw_unit_02_modeling.qmd):** Type all responses directly into these Quarto markdown files. To learn more about Quarto and working in markdown files, see the Quarto chapter of R for Data Science 2E and [help on markdown](https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto website
 
 - **ames_raw_class.csv**:  The `.csv` file containing the data set to be used in this assignment.
 
@@ -35,7 +35,7 @@ For example: $2^2 + 4 = 8$
 
 ## Some Notes on Projects and File Management
 
-As we describe in the book, you should always use RStudio projects for file and path management.  We recommend making a folder called iaml on your computer and setting the project root to that folder.  Keep the iaml folder outside your clone of the course repository (i.e., not inside `book_iaml`), so that you won't lose your work if you ever need to delete the clone and make a new one.  Inside the iaml folder, create a sub-folder called homework and within it, sub-folders for each unit (e.g., `unit_02`).  You can save all files (data, scripts, etc) in the associated unit folder.  You will then be able to access data files and save output using only relative paths using the `here::here()` function as shown in the book.  
+As we describe in the book, you should always use RStudio projects for file and path management.  In Unit 0, you made a folder called iaml on your computer and set the project root to that folder.  Keep the iaml folder outside your clone of the course repository (i.e., not inside `book_iaml`), so that you won't lose your work if you ever need to delete the clone and make a new one.  Inside the iaml folder is a sub-folder called homework. Within it, create a sub-folder for each unit (e.g., `unit_02`).  You can save all files (data, scripts, etc) in the associated unit folder.  You will then be able to access data files and save output using only relative paths using the `here::here()` function as shown in the book.  
 
 ## Packages, Source, Etc
 

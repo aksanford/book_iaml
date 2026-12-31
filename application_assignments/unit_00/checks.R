@@ -197,13 +197,18 @@ local({
     stopifnot(nrow(read_csv(file, show_col_types = FALSE)) == 32)
   }, "R could not save a file. Send the report to your TA.")
 
-  check("Git works and this folder is a cloned repository", function() {
-    inside <- system2("git", c("rev-parse", "--is-inside-work-tree"),
-                      stdout = TRUE, stderr = TRUE)
-    if (!identical(inside[1], "true")) stop(paste(inside, collapse = " "))
-  }, paste("Follow the Unit 0 lab guide (lab/unit_00_ta.qmd) to install Git and clone",
-           "the course repository. Then render the copy of this file",
-           "that is in the application_assignments/unit_00 folder of your clone."))
+  check("Git works and the course repository is cloned", function() {
+    version <- system2("git", "--version", stdout = TRUE, stderr = TRUE)
+    if (!any(grepl("^git version", version))) stop(paste(version, collapse = " "))
+    # On Windows, R's "~" is Documents, but the Terminal's "~" is USERPROFILE
+    homes <- c(Sys.getenv(c("USERPROFILE", "HOME")), path.expand("~"))
+    clones <- file.path(unique(homes[nzchar(homes)]), "github", "book_iaml")
+    if (!any(file.exists(file.path(clones, ".git")))) {
+      warn(paste("Git works, but your clone was not found in ~/github/book_iaml.",
+                 "If you cloned the course repository somewhere else, that is fine.",
+                 "If you have not cloned it, follow Step 4 of the Unit 0 lab guide."))
+    }
+  }, "Follow Step 3 of the Unit 0 lab guide (lab/unit_00_ta.qmd) to install Git.")
 
   support <- new.env(parent = globalenv())
   check("Load the course's shared functions from GitHub", function() {

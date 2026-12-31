@@ -17,6 +17,7 @@ This guide gets your computer ready for Psych 752. Work through it in order. At 
 * **RStudio**, the program you will write your code in
 * **Git**, which downloads the course materials and keeps them up to date
 * Your own copy of the course materials on your computer, copied using GitHub
+* An **iaml project**, the folder where you will do your homework
 
 Then you will open `hw_unit_00_setup.qmd`, the Unit 0 homework. It installs the R packages for the course and checks that everything works.
 
@@ -128,16 +129,36 @@ The repository is large, so this can take several minutes. It is finished when y
 
 Keep the `github` folder where it is. Folders that sync with OneDrive or iCloud, which often include Documents and Desktop, can cause problems with Git.
 
-## Step 5: Check your setup
+## Step 5: Set up your iaml project
 
-1. In RStudio, choose File > Open File. 
+You will do your homework in a folder of your own called `iaml`, with a `homework` folder inside it and a folder in there for each unit. For every assignment, you will copy the files from your clone into the folder for that unit. Your clone stays as we made it, and you won't lose your work if you ever need to delete the clone and make a new one.
 
-2. Go to your home folder, and then to `github`, `book_iaml`, `application_assignments`, and `unit_00`. Your home folder is the one with your user name:
+1. Create the `iaml` folder, with a folder for this unit's homework. Type this line in the Terminal in RStudio and press Enter:
+
+    ``` bash
+    mkdir -p ~/iaml/homework/unit_00
+    ```
+
+2. Copy the Unit 0 homework files from your clone into it:
+
+    ``` bash
+    cp ~/github/book_iaml/application_assignments/unit_00/* ~/iaml/homework/unit_00
+    ```
+
+3. Make `iaml` an RStudio project. Choose File > New Project > Existing Directory, click "Browse", and choose the `iaml` folder in your home folder. Then click "Create Project". Your home folder is the one with your user name:
 
     * **Windows:** `C:\Users\` followed by your user name
-    * **Mac:** press Cmd + Shift + H in the Open File window to go there
+    * **Mac:** press Cmd + Shift + H in the window that opens to go there
 
-3. Open `hw_unit_00_setup.qmd` and follow the instructions in it. You will submit a rendered HTML of it on Canvas.
+RStudio restarts with your project open, and its name (iaml) is at the top right. Open this project whenever you work on homework, by choosing File > Open Project.
+
+If something isn't working with your clone, you can download the three Unit 0 homework files from the [course website](https://jjcurtin.github.io/book_iaml/course_materials.html) instead. Save them in `iaml/homework/unit_00`.
+
+## Step 6: Check your setup
+
+1. With your iaml project open, find the Files tab in RStudio, usually at the bottom right. Click `homework`, and then `unit_00`. You should see `hw_unit_00_setup.qmd`, `requirements.R`, and `checks.R`.
+
+2. Open `hw_unit_00_setup.qmd` and follow the instructions in it. You will submit a rendered HTML of it on Canvas.
 
 If RStudio offers to install packages when you open the file, you can say yes.
 
@@ -152,7 +173,7 @@ git pull
 
 You only clone once. After that, `git pull` is all you need.
 
-Before you work on a course file, save it with your last name at the end of its name (e.g., `hw_unit_00_setup_santana.qmd`). If you change the original file, a later `git pull` can fail.
+For each new assignment, run `git pull`, make a folder for the unit in `iaml/homework` (e.g., `unit_02`), and copy the unit's files into it from `application_assignments` in your clone. Work on your copies, not on the files in the clone. If you change a file in the clone, a later `git pull` can fail.
 
 ## If something goes wrong
 
@@ -161,6 +182,8 @@ Before you work on a course file, save it with your last name at the end of its 
 * **"repository not found" when you clone:** check that you typed the address exactly as it appears in Step 4.
 
 * **"destination path 'book_iaml' already exists":** you have already cloned it. Go on to Step 5.
+
+* **"No such file or directory" when you copy the homework files:** check that you finished Step 4 and typed the line exactly as it appears in Step 5.
 
 * **"not a git repository" when you pull:** type `cd ~/github/book_iaml` first.
 

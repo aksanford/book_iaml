@@ -15,11 +15,11 @@ editor_options:
 
 Welcome to Psych 752! This assignment gets your computer ready for the semester. It installs every R package you will need, tries a small version of what we do in each unit, and reports what works. You will submit the rendered html file on Canvas to show that you are set up.
 
-Before you start, follow the Unit 0 lab guide (`unit_00_ta.qmd` in the `lab` folder). It explains how to install R, RStudio, and Git, and how to clone the course repository. You also need about 10 GB of free disk space and an internet connection. 
+Before you start, follow the Unit 0 lab guide (`unit_00_ta.qmd` in the `lab` folder). It explains how to install R, RStudio, and Git, how to clone the course repository, and how to copy this assignment into your own iaml project. You also need about 10 GB of free disk space and an internet connection. 
 
 ### Before you render
 
-1. Check that you opened this file from the `application_assignments/unit_00` folder inside your clone of the course repository.
+1. Check that your iaml project is open and that you opened this file from its `homework/unit_00` folder, not from your clone of the course repository. `requirements.R` and `checks.R` must be in the same folder.
 
 2. Save this `.qmd` file in the same folder with your last name at the end (e.g., `hw_unit_00_setup_santana.qmd`).
 
@@ -97,12 +97,13 @@ Run this chunk before you render. It runs `requirements.R`, which installs anyth
 # Find the unit_00 folder, wherever RStudio is working
 folders <- c(tryCatch(dirname(.rs.api.getSourceEditorContext()$path),
                       error = function(e) NULL), ".",
-             "application_assignments/unit_00")
+             "homework/unit_00")
 folder <- folders[file.exists(file.path(folders, "requirements.R"))][1]
 
 if (is.na(folder)) {
-  message("NOT ready: requirements.R was not found. Keep this file in the ",
-          "application_assignments/unit_00\nfolder of your cloned repository, open it from there, and try again.")
+  message("NOT ready: requirements.R was not found. Copy everything in the ",
+          "application_assignments/unit_00\nfolder of your clone into the homework/unit_00 ",
+          "folder of your iaml project, open this file from\nthere, and try again.")
 } else if (interactive()) {
   source(file.path(folder, "requirements.R"))
 } else {
